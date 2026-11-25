@@ -60,6 +60,7 @@
     ]}
   ],
   "history": [
+    {"date": "2026-11-24", "text": "Plain items now show what the store pays for the stack under their name."},
     {"date": "2026-11-17", "text": "Server auctions now open at their reserve price."},
     {"date": "2026-10-07", "text": "Added the Server Market with daily bounties, server listings every 6 hours and server auctions for rares and spawners, and `/shop` now opens the Auction House hub."},
     {"date": "2026-10-07", "text": "Selling now has a seller tax and no listing fee."},
