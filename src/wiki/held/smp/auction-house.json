@@ -24,10 +24,10 @@
       {"p": "Type `/ah` to browse what other players are selling: gear, enchanted books, potions and spawners. Basic items like wheat, cobblestone and diamonds trade on the Market with `/market`. Live prices for both are on [the auction house page](/auctions/)."}
     ]},
     {"h": "The Market", "blocks": [
-      {"p": "`/market` opens the Market. Every basic item has one price set by the server, and you can buy or sell any amount at once."},
+      {"p": "`/market` opens the Market. Every basic item has one price set by the server, and you buy or sell at once."},
       {"ul": [
         "Buying pushes an item's price up. Selling brings it back down.",
-        "The Market never runs out, and it always buys what you bring.",
+        "The Market never runs out, and it buys back any basic item you bring.",
         "Selling to the Market takes a 5% tax from what you receive. Ranks pay less.",
         "`/sell` and the sell GUI pay the Market price. That is never less than the old fixed sell price.",
         "Cosmetic blocks keep a fixed price and have no limit.",
