@@ -185,6 +185,10 @@ const type = (sel, text) => `(() => { const el = document.querySelector(${JSON.s
 const waitFor = (sel) => `(async () => { for (let i = 0; i < 50; i++) { const el = document.querySelector(${JSON.stringify(sel)}); if (el && el.getClientRects().length) return true; await new Promise((r) => setTimeout(r, 100)); } return false; })()`;
 /** Waits (up to 5 s) for an element matching the selector to hold `text`, then true; false if it never does. */
 const waitText = (sel, text) => `(async () => { for (let i = 0; i < 50; i++) { if ([...document.querySelectorAll(${JSON.stringify(sel)})].some((e) => e.textContent.includes(${JSON.stringify(text)}))) return true; await new Promise((r) => setTimeout(r, 100)); } return false; })()`;
+/** True when the Market table row named `name` (or the header row for null) shows exactly `cells` in columns 2.. (run 20261125-market U7 r2). */
+const stockRow = (name, cells) => `(() => { const row = [...document.querySelectorAll('.market-table--stock .market-row')].find((r) => ${name === null ? "r.classList.contains('market-row--head')" : `r.querySelector('.market-name')?.textContent.trim() === ${JSON.stringify(name)}`}); return !!row && ${JSON.stringify(cells)}.every((want, i) => row.children[i + 1]?.textContent.trim() === want); })()`;
+/** True when the stat tile labelled `label` shows exactly `value`. */
+const statIs = (label, value) => `[...document.querySelectorAll('.stat')].some((s) => s.querySelector('.stat-label')?.textContent.trim() === ${JSON.stringify(label)} && s.querySelector('.stat-value')?.textContent.trim() === ${JSON.stringify(value)})`;
 /** Clicks the BUY (or cart) button of the package card whose name is exactly `name`. */
 const buyPackage = (name) => `(() => { const c = [...document.querySelectorAll('.pkg-card')].find((e) => e.querySelector('.pkg-name')?.textContent.trim() === ${JSON.stringify(name)}); if (!c) return false; c.scrollIntoView(); const b = c.querySelector('.pkg-buy, .pkg-cart-btn'); if (!b) return false; b.click(); return true; })()`;
 
@@ -225,8 +229,10 @@ export const STATES = [
   { id: 'auctions', path: '/auctions/?tab=items', ready: '.market-row' },
   // Run 20261125-market U7: the MARKET tab from the stockroom.json fixture, one of its items, and its two empty
   // states (the document with no items, and no document at all: it is absent until the plugin ships).
-  { id: 'auctions-market', path: '/auctions/', ready: '.market-table--stock .market-row' },
-  { id: 'auctions-market-item', path: '/auctions/?market=minecraft:diamond', ready: '.chart-card' },
+  // Round 2 (reviewer F3): the fixture's values in their own columns and tiles (Wheat: price 5.1, sellPrice 4.85,
+  // change24h -0.01, change7d 0.03; Diamond: price 1502.28, sellPrice 1427.17, floor 900), so swapped columns or a raw fraction fail.
+  { id: 'auctions-market', path: '/auctions/', ready: '.market-table--stock .market-row', setup: [stockRow(null, ['Buy', 'Sell', '24h chg', '7d chg']), stockRow('Wheat', ['$5.10', '$4.85', '-1%', '+3%']), stockRow('Bone', ['$5.26', '$5.00', '-', '-'])] },
+  { id: 'auctions-market-item', path: '/auctions/?market=minecraft:diamond', ready: '.chart-card', setup: [statIs('Buy price', '$1,502'), statIs('Sell price', '$1,427'), statIs('Lowest sell price', '$900'), statIs('7d change', '+14%')] },
   { id: 'auctions-market-empty', path: '/auctions/', ready: '.market-status', patch: { 'stockroom.json': { itemCount: 0, items: [] } }, setup: [waitText('.market-status', 'No Market trades yet')] },
   { id: 'auctions-market-missing', path: '/auctions/', ready: '.market-status', missing: ['stockroom.json'], setup: [waitText('.market-status', 'No Market trades yet')] },
   { id: 'auctions-listings', path: '/auctions/?tab=listings', ready: '.listing-card' },
