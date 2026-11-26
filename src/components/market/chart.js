@@ -19,8 +19,7 @@ export const SERIES = {
   flat: '#7f6ea6',
 };
 
-/** Plot margins, shared so the price, pool and candle charts line up when a
- *  reader switches between them. Left is wide enough for a money tick. */
+/** Plot margins. Left is wide enough for a money tick. */
 export const PAD = { top: 12, right: 14, bottom: 22, left: 58 };
 
 /** SVG needs a pixel width, and the panel is fluid. */
@@ -90,45 +89,6 @@ export function nearest(points, x) {
   return best;
 }
 
-// ─── indicators ───
-// Computed in the browser rather than the build: they are a toy to play with,
-// three of them would triple what a pool document carries, and a few hundred
-// closes is nothing to a modern phone.
-
-/**
- * Simple moving average, aligned to the input so index i is the average of the
- * `period` closes ending there. The leading window is null - the average of
- * three candles is not a 25-candle average, and drawing it as one would put a
- * confident line where there is no data.
- */
-export function sma(values, period) {
-  const out = new Array(values.length).fill(null);
-  let sum = 0;
-  for (let i = 0; i < values.length; i += 1) {
-    sum += values[i];
-    if (i >= period) sum -= values[i - period];
-    if (i >= period - 1) out[i] = sum / period;
-  }
-  return out;
-}
-
-/** Bollinger bands: a moving average with a channel `k` standard deviations
- *  wide either side, so the channel widens exactly when the market gets noisy. */
-export function bollinger(values, period, k = 2) {
-  const mid = sma(values, period);
-  const upper = new Array(values.length).fill(null);
-  const lower = new Array(values.length).fill(null);
-  for (let i = period - 1; i < values.length; i += 1) {
-    const mean = mid[i];
-    let sum = 0;
-    for (let j = i - period + 1; j <= i; j += 1) sum += (values[j] - mean) ** 2;
-    const deviation = Math.sqrt(sum / period) * k;
-    upper[i] = mean + deviation;
-    lower[i] = mean - deviation;
-  }
-  return { mid, upper, lower };
-}
-
 /**
  * Money labels for a price axis, scaled and rounded to the axis's own step.
  *
@@ -149,6 +109,8 @@ export function axisMoney(values) {
   return values.map((value) => {
     if (value === 0) return '$0';
     const scaled = value / size;
-    return `$${size === 1 ? Math.round(scaled).toLocaleString('en-US') : scaled.toFixed(decimals)}${suffix}`;
+    // Market prices of basic items move in cents, where whole dollars would label every tick the same.
+    if (size === 1) return `$${step < 1 ? scaled.toFixed(2) : Math.round(scaled).toLocaleString('en-US')}`;
+    return `$${scaled.toFixed(decimals)}${suffix}`;
   });
 }

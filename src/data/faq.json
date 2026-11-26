@@ -85,7 +85,7 @@
     {
       "id": "economy",
       "title": "Economy and market",
-      "sub": "Money, trading and the exchange.",
+      "sub": "Money, trading and the Market.",
       "items": [
         {
           "q": "How much money do I start with?",
@@ -93,7 +93,7 @@
         },
         {
           "q": "What is in the auction house?",
-          "a": "Open `/ah` for four tabs. The auction house holds buy-now listings, up to 75 per player for seven days each. Orders let you post a buy request. Coinflip plays against the house. Liquidity pools are an exchange for elytra, enchanted golden apples, totems, mending books, fireworks, netherite, iron and diamonds, with futures up to 3x leverage. Live prices and history are on the [auctions page](/auctions/)."
+          "a": "Open `/ah` to trade. The auction house holds buy-now listings for gear, enchanted books, potions and spawners, up to 75 per player for seven days each. The Market sets one server price for every basic item: buy or sell at once with `/market`, and buying pushes the price up while selling brings it back down. `/sell` pays the Market price. Coinflip plays against the house. Live prices and history are on the [auctions page](/auctions/)."
         },
         {
           "q": "What do listings cost?",

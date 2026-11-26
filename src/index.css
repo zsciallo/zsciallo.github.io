@@ -176,7 +176,7 @@
    --inset-on-surface and --divider-on-surface directly. */
 [data-theme="light"] :is(.card, .faq-item, .tape, .pvp-search-results, .pkg-card,
   .store-kit, .store-table-wrap, .market-table, .stat-row, .chart-card, .mini-table,
-  .explainer, .futures-intro, .pool-card, .listing-card, .pkg-modal, .modal-card,
+  .listing-card, .pkg-modal, .modal-card,
   .type-modal, .mode-modal, .cart-drawer, .slot-cabinet, .site-nav, .chart-tip,
   .lightbox, .carousel-caption) {
   color-scheme: dark;
@@ -206,7 +206,7 @@
    surface rule that names a colour still wins. */
 [data-theme="light"] :where(.card, .faq-item, .tape, .pvp-search-results, .pkg-card,
   .store-kit, .store-table-wrap, .market-table, .stat-row, .chart-card, .mini-table,
-  .explainer, .futures-intro, .pool-card, .listing-card, .pkg-modal, .modal-card,
+  .listing-card, .pkg-modal, .modal-card,
   .type-modal, .mode-modal, .cart-drawer, .slot-cabinet, .site-nav, .chart-tip,
   .lightbox, .carousel-caption) {
   color: var(--text);

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { fetchFutures, fetchIndex, fetchItem, fetchListings, fetchMeta, fetchNames, fetchPools, setSellerNames } from '../lib/market';
+import { fetchIndex, fetchItem, fetchListings, fetchMeta, fetchNames, fetchStockroom, setSellerNames } from '../lib/market';
 
 /** The index and meta documents load once and drive the whole page. */
 export function useMarketIndex() {
@@ -58,10 +58,9 @@ export function useMarketItem(key) {
 /**
  * A whole document, fetched the first time its tab is opened.
  *
- * The pools and futures documents together are a couple of hundred kilobytes,
- * and most visitors only ever read the items table, so they are not part of
- * the page's first load. Once fetched the result is kept for the session:
- * these documents only change when the deploy regenerates them.
+ * The Market and listings documents are large and a visitor reads one tab at
+ * a time, so neither is part of the page's first load. Once fetched the result
+ * is kept for the session.
  */
 function useDocument(load, active) {
   const [state, setState] = useState({ loading: false, error: null, data: null });
@@ -79,8 +78,7 @@ function useDocument(load, active) {
   return state;
 }
 
-export const usePools = (active) => useDocument(fetchPools, active);
-export const useFutures = (active) => useDocument(fetchFutures, active);
+export const useStockroom = (active) => useDocument(fetchStockroom, active);
 export const useListings = (active) => useDocument(fetchListings, active);
 
 // One fetch per session, shared by every tab: the map is small and every
