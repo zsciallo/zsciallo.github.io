@@ -86,6 +86,11 @@ export function money(value, { compact = true } = {}) {
   return `$${value < 10 ? value.toFixed(2).replace(/\.?0+$/, '') : Math.round(value).toLocaleString('en-US')}`;
 }
 
+/** Market prices: basic items cost cents, so the rounding money() does for
+ *  auction prices would show wheat's buy and sell price as the same number. */
+export const exactMoney = (value) =>
+  (value == null ? '-' : value < 100 ? `$${value.toFixed(2)}` : money(value, { compact: value >= 1e5 }));
+
 export function count(value) {
   if (value == null) return '-';
   return value >= 1e4 ? `${(value / 1e3).toFixed(1)}K` : value.toLocaleString('en-US');

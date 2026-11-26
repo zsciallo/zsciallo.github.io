@@ -1,16 +1,11 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { count, matches, money, percent } from '../../lib/market';
+import { count, exactMoney as exact, matches, percent } from '../../lib/market';
 import { ItemIcon } from './ItemIcon';
 import { PriceChart } from './PriceChart';
 import { Sparkline } from './Sparkline';
 import { Stat } from './Stat';
 
 const PAGE_SIZE = 40;
-
-// Basic items cost cents, so the rounding money() does for auction prices
-// would show wheat's buy and sell price as the same number.
-const exact = (value) =>
-  (value == null ? '-' : value < 100 ? `$${value.toFixed(2)}` : money(value, { compact: value >= 1e5 }));
 
 // The feed gives changes as fractions; percent() takes percent points.
 const change = (fraction) => (fraction == null ? null : percent(fraction * 100));

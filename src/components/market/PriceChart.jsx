@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { count, fullDate, money, shortDate } from '../../lib/market';
+import { count, exactMoney, fullDate, money, shortDate } from '../../lib/market';
 import { axisMoney, extent, linePath, nearest, PAD, padded, scale, SERIES, ticks, useMeasure } from './chart';
 
 const PLOT_HEIGHT = 210;
@@ -168,7 +168,7 @@ export function PriceChart({ history, range, onRange, market = false }) {
             <p class="chart-tip-time">{fullDate(active.t)}</p>
             {market ? (
               <dl>
-                <div><dt><i style={`background:${SERIES.price}`} />Price</dt><dd>{money(active.med)}</dd></div>
+                <div><dt><i style={`background:${SERIES.price}`} />Price</dt><dd>{exactMoney(active.med)}</dd></div>
                 <div><dt>Bought</dt><dd>{count(active.buyUnits)}</dd></div>
                 <div><dt>Sold</dt><dd>{count(active.sellUnits)}</dd></div>
               </dl>
