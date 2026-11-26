@@ -575,7 +575,7 @@ export const LANDING = {
     smp: {
       title: 'ECONOMY SMP',
       beta: false,
-      desc: 'Survival with a player-run market. Claims, custom spawners, King of the Hill.',
+      desc: 'Survival with a player-run economy. Claims, custom spawners, King of the Hill.',
       live: 'movers',
       liveHeading: "TODAY'S TOP MOVERS",
       href: '/smp/',
@@ -3343,6 +3343,8 @@ export const CHECKS = [
   ['time-datetime', timeDatetime],
   // Run 20261121-dungeon-map U2
   ['dungeon-page', dungeonPage],
+  // Run 20261125-market U7
+  ['retired-features', retiredFeatures],
 ];
 
 // ------------------------------------------- run 20261121-dungeon-map U2 --
@@ -3374,6 +3376,59 @@ function dungeonPage(dist) {
     },
     dist,
   );
+}
+
+// ------------------------------------------------ run 20261125-market U7 --
+// The Market replaced the SMP's buy orders (/order), Liquidity Pools and futures. No built page shows
+// them any more: the visible text of every .html file under dist/ (#app, or the document without one).
+
+export const RETIRED = {
+  terms: /pool|futures|buy order|\/orders?\b/gi,
+  /** Exact visible strings that hold a term for another reason; each is cut from the text before the scan. */
+  allow: [
+    // Heartwood and FFA scenery and place names (wiki):
+    'mud pools',
+    'Mossdrip Pool',
+    'Tidepool',
+    'landing pool',
+    // What a Heartwood crate draws from (wiki, smp/dungeons history):
+    'from a pool for their zone',
+    // The two wiki history rows that announce the retirement (plan 20261125-market, wording approved with the plan):
+    'Buy orders and pools are retired.',
+    'the Orders, Pools, Sell Prices and Cosmetic Blocks buttons are gone',
+  ],
+  /**
+   * reference/wiki.md: a live wiki page does not change before the game change is deployed. The rewrite of
+   * /wiki/<half>/<slug>/ waits in this folder as <half>/<slug>.json ("live": false), and while that file
+   * exists the built page is not scanned: the held copy is, in its place. Going live moves the copy over the
+   * page and deletes it from here, which ends the exemption.
+   */
+  heldDir: join(ROOT, 'src', 'wiki', 'held'),
+  /** Keys of a held copy that never render. */
+  heldSkip: ['needs_owner_check'],
+};
+
+/** Every retired term left in `text` once the allowed strings are cut, each with a little context. */
+export function retiredHits(text) {
+  const rest = RETIRED.allow.reduce((t, a) => t.split(a).join(' '), text);
+  return [...rest.matchAll(RETIRED.terms)].map((m) => rest.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).trim());
+}
+
+/** U7-AC3: no visible text on any built page names a retired feature. */
+function retiredFeatures(dist) {
+  if (!existsSync(dist)) return [`${dist} missing`];
+  const problems = [];
+  const strings = (v, key) => (RETIRED.heldSkip.includes(key) ? [] : typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => strings(x, Array.isArray(v) ? key : k)) : []);
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith('.html') ? [join(dir, e.name)] : []));
+  for (const file of walk(dist).sort()) {
+    const rel = file.slice(dist.length + 1).replaceAll('\\', '/');
+    const wiki = rel.match(/^wiki\/([a-z]+)\/([a-z0-9-]+)\/index\.html$/);
+    const held = wiki ? join(RETIRED.heldDir, wiki[1], `${wiki[2]}.json`) : null;
+    const text = held && existsSync(held) ? strings(JSON.parse(readFileSync(held, 'utf-8'))).join(' ') : blockText(app({ html: readFileSync(file, 'utf-8') }));
+    const hits = retiredHits(text);
+    if (hits.length) problems.push(`${held && existsSync(held) ? `held copy of ${rel}` : rel} shows ${hits.length} retired term${hits.length === 1 ? '' : 's'}: ${hits.slice(0, 3).map(q).join(', ')}`);
+  }
+  return problems;
 }
 
 // -------------------------------------------------------------------- main --
