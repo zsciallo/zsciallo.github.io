@@ -1,0 +1,77 @@
+{
+  "title": "Auction House and Market",
+  "half": "smp",
+  "live": false,
+  "icon": "gold_ingot",
+  "needs_owner_check": "Held copy for run 20261125-market: not published. On the day the Market is deployed: copy the three files in src/wiki/held/smp/ over src/wiki/pages/smp/ (check the live pages for rows added since), set live to true, move held_history into history as the newest rows with that date, then delete src/wiki/held/. Listing limits are left out: ChromaticAuctionHouse config.yml gives 75 active listings by default, but the store perks say 15/25/50 for VIP/VIP+/MVP. Which ranks pay a lower sale tax, and how much lower, is left out. The coinflip house cut (rake) is left out on purpose as odds-adjacent. ChromaticHelp still calls /cf a flip against another player; coinflip.yml runs house flips only.",
+  "held_history": [
+    "The Market sets one price per item: buying pushes it up and selling brings it back down.",
+    "Buy orders and pools are retired. Open orders, held margin and listed Market items were returned to the inbox.",
+    "Use /market to buy or sell any basic item at once; the Orders, Pools, Sell Prices and Cosmetic Blocks buttons are gone.",
+    "/sell and the sell GUI now pay the Market price, never less than the old fixed price."
+  ],
+  "summary": "**Auction House and Market** is the SMP's trading hub at /ah. Players sell gear and rare items to each other, and the Market buys and sells every basic item at a server price.",
+  "infobox": [
+    ["Server", "SMP"],
+    ["Type", "Economy"],
+    ["Commands", "`/ah`, `/market`, `/sell`, `/cf`"],
+    ["Listing time", "7 days"],
+    ["Sale tax", "5%, paid by the seller"]
+  ],
+  "sections": [
+    {"h": "Obtaining", "blocks": [
+      {"p": "The server also runs its own listings and daily bounties, and `/cf` is a coin flip against the server."},
+      {"p": "Type `/ah` to browse what other players are selling: gear, enchanted books, potions and spawners. Basic items like wheat, cobblestone and diamonds trade on the Market with `/market`. Live prices for both are on [the auction house page](/auctions/)."}
+    ]},
+    {"h": "The Market", "blocks": [
+      {"p": "`/market` opens the Market. Every basic item has one price set by the server, and you can buy or sell any amount at once."},
+      {"ul": [
+        "Buying pushes an item's price up. Selling brings it back down.",
+        "The Market never runs out, and it always buys what you bring.",
+        "Selling to the Market takes a 5% tax from what you receive. Ranks pay less.",
+        "`/sell` and the sell GUI pay the Market price. That is never less than the old fixed sell price.",
+        "Cosmetic blocks keep a fixed price and have no limit.",
+        "Gear, enchanted books, potions and spawners are not on the Market. They trade between players on `/ah`."
+      ]}
+    ]},
+    {"h": "Listings", "blocks": [
+      {"ul": [
+        "Listing an item is free. When it sells, 5% of the price is taken from what you receive, so a $100 sale pays you $95. Buyers pay nothing extra.",
+        "Prices go from $10 to $1,000,000,000.",
+        "A listing runs for 7 days.",
+        "Basic items cannot be listed. Sell them to the Market instead.",
+        "Items you renamed on an anvil cannot be listed, except gear. A spawner's name must match the mob inside it.",
+        "{{icon:shulker_box}} You can preview what is inside a shulker box before you buy it.",
+        "Purchases that do not fit in your inventory wait in `/ah claim`."
+      ]}
+    ]},
+    {"h": "Server listings and bounties", "blocks": [
+      {"ul": [
+        "{{icon:elytra}} **Server listings**: every 6 hours the server lists 6 items, 1 to 3 of each. They come from elytras, totems of undying, enchanted golden apples, netherite ingots and a random spawner. Prices follow what those items have recently sold for on the auction house.",
+        "{{icon:cobblestone}} **Bounties**: every day at 06:00 the server posts 6 bounties, buying things like cobblestone, cooked beef, oak logs, iron and gold ingots and ender pearls. Deliver with `/ah bounties` and you are paid on the spot. A bounty lasts 24 hours, and one player can earn up to $5,000,000 a day from them."
+      ]}
+    ]},
+    {"h": "Coinflip", "blocks": [
+      {"p": "`/cf` followed by an amount flips a coin against the server. You can lose everything you stake."},
+      {"ul": [
+        "The smallest bet is $1,000 and the largest $250,000.",
+        "There is a 5 second wait between flips."
+      ]}
+    ]},
+    {"h": "Tips", "blocks": [
+      {"ul": [
+        "Scamming is allowed on the SMP, and a hand-to-hand trade is not protected. Trade through `/ah`, which holds both sides.",
+        "Unclaimed auction house money still counts toward your [death fee](/wiki/smp/keep-on-death/), so leaving money unclaimed does not hide it.",
+        "A Market price drops as players sell into it. If a price is low, wait for buyers to push it back up."
+      ]}
+    ]}
+  ],
+  "history": [
+    {"date": "2026-11-24", "text": "Plain items now show what the store pays for the stack under their name."},
+    {"date": "2026-11-17", "text": "Server auctions now open at their reserve price."},
+    {"date": "2026-10-07", "text": "Added the Server Market with daily bounties, server listings every 6 hours and server auctions for rares and spawners, and `/shop` now opens the Auction House hub."},
+    {"date": "2026-10-07", "text": "Selling now has a seller tax and no listing fee."},
+    {"date": "2026-09-09", "text": "Added the Auction House."}
+  ],
+  "related": ["smp/spawners-and-hoppers", "smp/keep-on-death", "smp/crafting"]
+}
