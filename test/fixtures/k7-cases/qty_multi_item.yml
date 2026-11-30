@@ -1,0 +1,16 @@
+currencies:
+  k1: {provider: key, name: Key One}
+rarities: [COMMON]
+crates:
+  c1:
+    name: Crate One
+    currency: k1
+    price: 1
+    pool:
+    - id: r1
+      name: 'Starter Kit'
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      grants: ['item:{count:5,id:"minecraft:iron_ingot"}', 'item:{count:1,id:"minecraft:iron_sword"}']
+blocks: [{world: spawn, x: 0, y: 0, z: 0, crate: c1}]

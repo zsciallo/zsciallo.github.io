@@ -1,0 +1,17 @@
+currencies:
+  k1: {provider: key, name: Key One}
+rarities: [COMMON]
+crates:
+  c1:
+    name: Crate One
+    currency: k1
+    price: 1
+    pool:
+    - id: r1
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      grants: ['item:{count:3,id:"minecraft:stone"}']
+      name: '<gradient:#F2CCFF:#7B2FBE><b><bold><i><gray><white><#C77DFF>Gem Box</#C77DFF></white></gray></i></bold></b></gradient>'
+      lore: ['<#8E8E9E>The prism remembers.</#8E8E9E>', '<gray>Tier II</gray>']
+blocks: [{world: spawn, x: 0, y: 0, z: 0, crate: c1}]

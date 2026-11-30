@@ -1,0 +1,1275 @@
+{
+ "_": "K7 Amendment 6: one expectation per fixture file (cases) and per corpus entry, shared by the Tebex store and the website wiki tests. verdict accept / refuse / either (either: refused naming `at`, or accepted as stated). `at` are regex fragments that must each appear as a whole word in the refusal. Weights are all 1. corpus.game: what the game shows (K6 Names.plain for name:, the 26.2 item name rules for display:), produced once by attacks/K7-r7-tw-scratch/CorpusTruth.java (Amendment 9: the display: and SNBT-count entries and cases are gone; the tools read no SNBT); an accepted entry's name is the game text with each small-caps run folded to a capitalised word, unless game_differs says why not.",
+ "cases": {
+  "block_junk.yml": {
+   "verdict": "refuse",
+   "at": [
+    "blocks?"
+   ]
+  },
+  "block_twice.yml": {
+   "verdict": "accept",
+   "crates": [
+    "c1"
+   ]
+  },
+  "cap_08.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "cap_09.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "crate_id_float.yml": {
+   "verdict": "refuse",
+   "at": [
+    "1(\\.0)?"
+   ]
+  },
+  "crate_id_y.yml": {
+   "verdict": "accept",
+   "crates": [
+    "y"
+   ]
+  },
+  "crate_ids_nan.yml": {
+   "verdict": "accept",
+   "crates": [
+    "e1",
+    "e5"
+   ]
+  },
+  "currency_id_n.yml": {
+   "verdict": "accept",
+   "keys": [
+    "n"
+   ]
+  },
+  "currency_ids_nan.yml": {
+   "verdict": "accept",
+   "keys": [
+    "e1",
+    "e2"
+   ]
+  },
+  "dis_arena_currency.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "dis_arena_currency_v.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "dis_oldform_item.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r2"
+   ]
+  },
+  "dis_oldform_kit.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r2"
+   ]
+  },
+  "entry_id_e1.yml": {
+   "verdict": "accept",
+   "entries": {
+    "c1": [
+     "e1"
+    ]
+   }
+  },
+  "icon_absent.yml": {
+   "verdict": "either",
+   "at": [
+    "c1",
+    "r1"
+   ],
+   "icon": "paper"
+  },
+  "icon_components.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "icon_space.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "icon_upper.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "icon_nonitem.yml": {
+   "verdict": "accept",
+   "name": [
+    "c1",
+    "r1",
+    "Prize"
+   ]
+  },
+  "icon_unknown.yml": {
+   "verdict": "accept",
+   "name": [
+    "c1",
+    "r1",
+    "Prize"
+   ]
+  },
+  "ints_11.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "lore_string.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "mm_amp.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "mm_crate_amp.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "mm_dash.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "mm_digit.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "mm_escape.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "mm_key_amp.yml": {
+   "verdict": "refuse",
+   "at": [
+    "k1"
+   ]
+  },
+  "mm_lore_amp.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "mm_quoted.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "mm_space.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "oldform_command.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "pick_junk.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "pool_null.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "repeat_n.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "repeat_off.yml": {
+   "verdict": "either",
+   "at": [
+    "c1"
+   ],
+   "repeat": false
+  },
+  "repeat_y.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "sexagesimal.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "step_null.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "a6_inside.yml": {
+   "verdict": "accept",
+   "name": [
+    "c1",
+    "r1",
+    "Prize"
+   ],
+   "cap": 9,
+   "repeat": true
+  },
+  "a6_junk_top.yml": {
+   "verdict": "refuse",
+   "at": [
+    "zz_junk"
+   ]
+  },
+  "a6_junk_currency.yml": {
+   "verdict": "refuse",
+   "at": [
+    "k1",
+    "zz_junk"
+   ]
+  },
+  "a6_junk_crate.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "zz_junk"
+   ]
+  },
+  "a6_junk_entry.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1",
+    "zz_junk"
+   ]
+  },
+  "a6_junk_limit.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1",
+    "zz_junk"
+   ]
+  },
+  "a6_junk_milestones.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "zz_junk"
+   ]
+  },
+  "a6_junk_step.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "zz_junk"
+   ]
+  },
+  "a6_junk_pick.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1",
+    "zz_junk"
+   ]
+  },
+  "a6_junk_block.yml": {
+   "verdict": "refuse",
+   "at": [
+    "zz_junk"
+   ]
+  },
+  "a6_cap_9.yml": {
+   "verdict": "accept",
+   "name": [
+    "c1",
+    "r1",
+    "Prize"
+   ],
+   "cap": 9
+  },
+  "a6_dup_entry.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "a6_dup_crate.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "a6_repeat_true.yml": {
+   "verdict": "accept",
+   "repeat": true
+  },
+  "a6_repeat_false.yml": {
+   "verdict": "accept",
+   "repeat": false
+  },
+  "a6_openings_09.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "a6_tags_inside.yml": {
+   "verdict": "accept",
+   "name": [
+    "c1",
+    "r1",
+    "Gem Box"
+   ],
+   "lore": [
+    "The prism remembers.",
+    "Tier II"
+   ]
+  },
+  "a6_section_sign.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "a6_tag_red.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "a6_milestones_list.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "a6_steps_scalar.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "a6_pool_scalar.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "key_hex_placed.yml": {
+   "verdict": "refuse",
+   "at": [
+    "0x10"
+   ]
+  },
+  "key_octal_placed.yml": {
+   "verdict": "refuse",
+   "at": [
+    "010"
+   ]
+  },
+  "key_bin_placed.yml": {
+   "verdict": "refuse",
+   "at": [
+    "0b11"
+   ]
+  },
+  "key_under_placed.yml": {
+   "verdict": "refuse",
+   "at": [
+    "1_000"
+   ]
+  },
+  "key_float_placed.yml": {
+   "verdict": "refuse",
+   "at": [
+    "1e3"
+   ]
+  },
+  "key_int_200.yml": {
+   "verdict": "refuse",
+   "at": [
+    "200"
+   ]
+  },
+  "key_null.yml": {
+   "verdict": "refuse",
+   "at": [
+    "~"
+   ]
+  },
+  "key_bool_yes.yml": {
+   "verdict": "refuse",
+   "at": [
+    "yes"
+   ]
+  },
+  "key_dup_typed.yml": {
+   "verdict": "refuse",
+   "at": [
+    "010|8"
+   ]
+  },
+  "key_dup_typed_rev.yml": {
+   "verdict": "refuse",
+   "at": [
+    "010|8"
+   ]
+  },
+  "key_dup_hex.yml": {
+   "verdict": "refuse",
+   "at": [
+    "0x10|16"
+   ]
+  },
+  "cur_dup_typed.yml": {
+   "verdict": "refuse",
+   "at": [
+    "010|8"
+   ]
+  },
+  "key_0o17.yml": {
+   "verdict": "accept",
+   "crates": [
+    "0o17"
+   ]
+  },
+  "txt_close_only.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "txt_crossed.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "txt_hex_mismatch.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "txt_pct_word.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "txt_pct_crate.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "txt_pct_key.yml": {
+   "verdict": "refuse",
+   "at": [
+    "k1"
+   ]
+  },
+  "txt_lore_pct.yml": {
+   "verdict": "accept",
+   "name": [
+    "c1",
+    "r1",
+    "Prize"
+   ]
+  },
+  "qty_multi_item.yml": {
+   "verdict": "accept",
+   "name": [
+    "c1",
+    "r1",
+    "Starter Kit"
+   ],
+   "qty": 1
+  },
+  "qty_item_and_cmd.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "txt_smallcaps_mixed.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "qty_name_digit.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "qty_name_xn.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "doc_dup_quoted.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "key_dup_bool.yml": {
+   "verdict": "refuse",
+   "at": [
+    "yes|true"
+   ]
+  },
+  "a7_qty_two_cmds.yml": {
+   "verdict": "accept",
+   "name": [
+    "c1",
+    "r1",
+    "Gear Set"
+   ],
+   "qty": 1
+  },
+  "a7_qty_count_name_one.yml": {
+   "verdict": "accept",
+   "name": [
+    "c1",
+    "r1",
+    "Chroma Key x3"
+   ],
+   "qty": 1
+  },
+  "a7_lore_pctword.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "a7_lore_close.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "a7_dup_in_entry.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "a7_crate_close.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "a7_key_close.yml": {
+   "verdict": "refuse",
+   "at": [
+    "k1"
+   ]
+  },
+  "a8_smallcaps_hyphen.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1",
+    "r1"
+   ]
+  },
+  "a8_pool_empty.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  },
+  "a8_two_crates_one_key.yml": {
+   "verdict": "refuse",
+   "at": [
+    "k1",
+    "c1",
+    "c2"
+   ]
+  },
+  "a8_smallcaps_hyphen_crate.yml": {
+   "verdict": "refuse",
+   "at": [
+    "c1"
+   ]
+  }
+ },
+ "corpus": [
+  {
+   "entry": {
+    "id": "x1",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "<gradient:#F2CCFF:#7B2FBE><b>Gem Box</b></gradient>"
+   },
+   "name": "Gem Box",
+   "qty": 1,
+   "game": "Gem Box"
+  },
+  {
+   "entry": {
+    "id": "x2",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "<#C77DFF>◈ Chromatic Arsenal</#C77DFF>"
+   },
+   "name": "◈ Chromatic Arsenal",
+   "qty": 1,
+   "game": "◈ Chromatic Arsenal"
+  },
+  {
+   "entry": {
+    "id": "x3",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "<white><i>Shard’s Edge</i></white>"
+   },
+   "name": "Shard’s Edge",
+   "qty": 1,
+   "game": "Shard’s Edge"
+  },
+  {
+   "entry": {
+    "id": "x4",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "<bold>Big $250,000</bold>"
+   },
+   "name": "Big $250,000",
+   "qty": 1,
+   "game": "Big $250,000"
+  },
+  {
+   "entry": {
+    "id": "x5",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "<gray>Tier II: “Prism” (x3)</gray>"
+   },
+   "name": "Tier II: “Prism” (x3)",
+   "qty": 1,
+   "game": "Tier II: “Prism” (x3)"
+  },
+  {
+   "entry": {
+    "id": "x6",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "item:{count:2,id:\"minecraft:stone\"}"
+    ],
+    "name": "Plain Gem"
+   },
+   "name": "Plain Gem",
+   "qty": 2,
+   "game": "Plain Gem"
+  },
+  {
+   "entry": {
+    "id": "x7",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "item:{count:64,id:\"minecraft:stone\"}"
+    ],
+    "name": "Plain Gem"
+   },
+   "name": "Plain Gem",
+   "qty": 64,
+   "game": "Plain Gem"
+  },
+  {
+   "entry": {
+    "id": "x8",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "item:{count:99,id:\"minecraft:stone\"}"
+    ],
+    "name": "Plain Gem"
+   },
+   "name": "Plain Gem",
+   "qty": 99,
+   "game": "Plain Gem"
+  },
+  {
+   "entry": {
+    "id": "x9",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "item:{count:5,id:\"minecraft:stone\"}"
+    ],
+    "name": "<b>Gem</b> ✦ Box"
+   },
+   "name": "Gem ✦ Box",
+   "qty": 5,
+   "game": "Gem ✦ Box"
+  },
+  {
+   "entry": {
+    "id": "x20",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "Shard of Vitality",
+    "lore": [
+     "<gray>Heals 2 hearts.</gray>"
+    ]
+   },
+   "name": "Shard of Vitality",
+   "qty": 1,
+   "game": "Shard of Vitality"
+  },
+  {
+   "entry": {
+    "id": "x21",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "R&D Kit"
+   },
+   "name": null,
+   "qty": null,
+   "game": "R&D Kit"
+  },
+  {
+   "entry": {
+    "id": "x22",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "a § b"
+   },
+   "name": null,
+   "qty": null,
+   "game": "a § b"
+  },
+  {
+   "entry": {
+    "id": "x23",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "I <3 it"
+   },
+   "name": null,
+   "qty": null,
+   "game": "I <3 it"
+  },
+  {
+   "entry": {
+    "id": "x24",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "Loot <my box> Bag"
+   },
+   "name": null,
+   "qty": null,
+   "game": "Loot <my box> Bag"
+  },
+  {
+   "entry": {
+    "id": "x25",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "<red>Red</red>"
+   },
+   "name": null,
+   "qty": null,
+   "game": "Red"
+  },
+  {
+   "entry": {
+    "id": "x26",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "Back\\slash"
+   },
+   "name": null,
+   "qty": null,
+   "game": "Back\\slash"
+  },
+  {
+   "entry": {
+    "id": "y1",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "<b>A<i>B</i>C</b>"
+   },
+   "name": "ABC",
+   "qty": 1,
+   "game": "ABC"
+  },
+  {
+   "entry": {
+    "id": "y2",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "<#aabbcc>Gem</#aabbcc>"
+   },
+   "name": "Gem",
+   "qty": 1,
+   "game": "Gem"
+  },
+  {
+   "entry": {
+    "id": "y3",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "<b>Gem"
+   },
+   "name": "Gem",
+   "qty": 1,
+   "game": "Gem"
+  },
+  {
+   "entry": {
+    "id": "y4",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "</b>Gem"
+   },
+   "name": null,
+   "qty": null,
+   "game": "</b>Gem"
+  },
+  {
+   "entry": {
+    "id": "y5",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "<b>A<i>B</b>C</i>"
+   },
+   "name": null,
+   "qty": null,
+   "game": "ABC</i>"
+  },
+  {
+   "entry": {
+    "id": "y6",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "<#aabbcc>Gem</#112233>"
+   },
+   "name": null,
+   "qty": null,
+   "game": "Gem</#112233>"
+  },
+  {
+   "entry": {
+    "id": "y7",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "<gradient:#aabbcc:#112233>Gem</b>"
+   },
+   "name": null,
+   "qty": null,
+   "game": "Gem</b>"
+  },
+  {
+   "entry": {
+    "id": "y8",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "+25% Points Booster (24h)"
+   },
+   "name": "+25% Points Booster (24h)",
+   "qty": 1,
+   "game": "+25% Points Booster (24h)"
+  },
+  {
+   "entry": {
+    "id": "y9",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "50% off, 20% more"
+   },
+   "name": "50% off, 20% more",
+   "qty": 1,
+   "game": "50% off, 20% more"
+  },
+  {
+   "entry": {
+    "id": "y10",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "Mega%Box%Deal"
+   },
+   "name": null,
+   "qty": null,
+   "game": "Mega%Box%Deal"
+  },
+  {
+   "entry": {
+    "id": "y11",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "Use %player% Now"
+   },
+   "name": null,
+   "qty": null,
+   "game": "Use %player% Now"
+  },
+  {
+   "entry": {
+    "id": "y20",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "item:{count:5,id:\"minecraft:iron_ingot\"}",
+     "item:{count:1,id:\"minecraft:iron_sword\"}"
+    ],
+    "name": "Starter Kit"
+   },
+   "name": "Starter Kit",
+   "qty": 1,
+   "game": "Starter Kit"
+  },
+  {
+   "entry": {
+    "id": "y21",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "item:{count:5,id:\"minecraft:iron_ingot\"}",
+     "command:eco give %player% 1000"
+    ],
+    "name": "Iron and Cash"
+   },
+   "name": null,
+   "qty": null,
+   "game": "Iron and Cash"
+  },
+  {
+   "entry": {
+    "id": "y22",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say one",
+     "command:say two"
+    ],
+    "name": "Gear Set"
+   },
+   "name": "Gear Set",
+   "qty": 1,
+   "game": "Gear Set"
+  },
+  {
+   "entry": {
+    "id": "y23",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "item:{count:64,id:\"minecraft:diamond\"}"
+    ],
+    "name": "2 Diamonds"
+   },
+   "name": null,
+   "qty": null,
+   "game": "2 Diamonds"
+  },
+  {
+   "entry": {
+    "id": "y24",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "item:{count:64,id:\"minecraft:diamond\"}"
+    ],
+    "name": "Diamond x2"
+   },
+   "name": null,
+   "qty": null,
+   "game": "Diamond x2"
+  },
+  {
+   "entry": {
+    "id": "y25",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "Chroma Key x3"
+   },
+   "name": "Chroma Key x3",
+   "qty": 1,
+   "game": "Chroma Key x3"
+  },
+  {
+   "entry": {
+    "id": "y26",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "item:{count:2,id:\"minecraft:diamond\"}"
+    ],
+    "name": "Diamond x2"
+   },
+   "name": null,
+   "qty": null,
+   "game": "Diamond x2"
+  },
+  {
+   "entry": {
+    "id": "y27",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "ꜱᴜᴘᴇʀ-Rare TNT Box"
+   },
+   "name": null,
+   "qty": null,
+   "game": "ꜱᴜᴘᴇʀ-Rare TNT Box"
+  },
+  {
+   "entry": {
+    "id": "y29",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "ᴄʜʀᴏᴍᴀ ✦ ᴄʀᴀᴛᴇ"
+   },
+   "name": "Chroma ✦ Crate",
+   "qty": 1,
+   "game": "ᴄʜʀᴏᴍᴀ ✦ ᴄʀᴀᴛᴇ"
+  },
+  {
+   "entry": {
+    "id": "z1",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "ꜱᴜᴘᴇʀ-ʀᴀʀᴇ ɢᴇᴍ"
+   },
+   "name": null,
+   "qty": null,
+   "game": "ꜱᴜᴘᴇʀ-ʀᴀʀᴇ ɢᴇᴍ"
+  },
+  {
+   "entry": {
+    "id": "z2",
+    "icon": "minecraft:stone",
+    "rarity": "COMMON",
+    "weight": 1,
+    "grants": [
+     "command:say hi"
+    ],
+    "name": "ʀᴜɴᴇ-ᴄʀᴀᴛᴇ"
+   },
+   "name": null,
+   "qty": null,
+   "game": "ʀᴜɴᴇ-ᴄʀᴀᴛᴇ"
+  }
+ ],
+ "ids2a": {
+  "inside": [
+   "200_claim_blocks",
+   "0o17"
+  ],
+  "outside": [
+   "200",
+   "1e3",
+   "0x10",
+   "010",
+   "1_000",
+   "true",
+   "null",
+   "~"
+  ],
+  "templates": {
+   "entry": "currencies:\n  k1: {provider: key, name: Key One}\nrarities: [COMMON]\ncrates:\n  c1:\n    name: Crate One\n    currency: k1\n    price: 1\n    pool:\n    - id: {ID}\n      icon: minecraft:stone\n      rarity: COMMON\n      weight: 1\n      name: Prize\n      grants: ['item:{count:3,id:\"minecraft:stone\"}']\nblocks: [{world: spawn, x: 0, y: 0, z: 0, crate: c1}]\n",
+   "step": "currencies:\n  k1: {provider: key, name: Key One}\nrarities: [COMMON]\ncrates:\n  c1:\n    name: Crate One\n    currency: k1\n    price: 1\n    milestones:\n      repeatable: false\n      steps:\n      - {openings: 5, reward: {ID}}\n    pool:\n    - id: '{ID}'\n      icon: minecraft:stone\n      rarity: COMMON\n      weight: 1\n      name: Prize\n      grants: ['item:{count:3,id:\"minecraft:stone\"}']\nblocks: [{world: spawn, x: 0, y: 0, z: 0, crate: c1}]\n",
+   "crate": "currencies:\n  k1: {provider: key, name: Key One}\nrarities: [COMMON]\ncrates:\n  {ID}:\n    name: Crate One\n    currency: k1\n    price: 1\n    pool:\n    - id: r1\n      icon: minecraft:stone\n      rarity: COMMON\n      weight: 1\n      name: Prize\n      grants: ['item:{count:3,id:\"minecraft:stone\"}']\nblocks: [{world: spawn, x: 0, y: 0, z: 0, crate: '{ID}'}]\n",
+   "currency": "currencies:\n  {ID}: {provider: key, name: Key One}\nrarities: [COMMON]\ncrates:\n  c1:\n    name: Crate One\n    currency: '{ID}'\n    price: 1\n    pool:\n    - id: r1\n      icon: minecraft:stone\n      rarity: COMMON\n      weight: 1\n      name: Prize\n      grants: ['item:{count:3,id:\"minecraft:stone\"}']\nblocks: [{world: spawn, x: 0, y: 0, z: 0, crate: c1}]\n"
+  },
+  "_": "inside: accepted, the id listed as written (entry/step: the crate's entries; crate: crates; currency: keys). outside: refused naming the crate (entry, step, currency) or the id as written (crate, currency)."
+ }
+}

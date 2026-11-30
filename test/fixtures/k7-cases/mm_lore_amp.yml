@@ -1,0 +1,17 @@
+currencies:
+  k1: {provider: key, name: Key One}
+rarities: [COMMON]
+crates:
+  c1:
+    name: Crate One
+    currency: k1
+    price: 1
+    pool:
+    - id: r1
+      name: 'Prize'
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      grants: ['item:{count:3,id:"minecraft:stone"}']
+      lore: ['Rock&Roll edition']
+blocks: [{world: spawn, x: 0, y: 0, z: 0, crate: c1}]

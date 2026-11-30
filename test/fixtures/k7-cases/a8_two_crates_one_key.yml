@@ -1,0 +1,17 @@
+currencies:
+  k1: {provider: key, name: Key One}
+rarities: [COMMON]
+crates:
+  c1:
+    name: Crate One
+    currency: k1
+    price: 1
+    pool:
+    - {id: r1, name: Prize A, icon: minecraft:stone, rarity: COMMON, weight: 1, grants: ['item:{count:2,id:"minecraft:stone"}']}
+  c2:
+    name: Crate Two
+    currency: k1
+    price: 1
+    pool:
+    - {id: r1, name: Prize B, icon: minecraft:stone, rarity: COMMON, weight: 1, grants: ['item:{count:3,id:"minecraft:dirt"}']}
+blocks: [{world: spawn, x: 0, y: 0, z: 0, crate: c1}, {world: spawn, x: 1, y: 0, z: 0, crate: c2}]

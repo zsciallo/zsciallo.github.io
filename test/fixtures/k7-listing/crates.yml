@@ -1,0 +1,99 @@
+# K7 Amendment 9: the clean fixture pair (with listing.json beside it; its crates_sha256 is this file's sha256).
+# Shared byte for byte with the website wiki test. Weights are all 1. The item: and display: strings carry only id and
+# count: every other item fact (names, glint, enchantments, lore, spawner mob) is in listing.json and nowhere else.
+currencies:
+  chroma_key:
+    provider: key
+    name: <white>Chroma Key</white>
+  vote_key:
+    provider: key
+    name: Vote Key
+rarities: [COMMON]
+crates:
+  chroma_crate:
+    name: <b>Chroma Crate</b>
+    currency: chroma_key
+    price: 1
+    open_event: false
+    pool:
+    - id: shown
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      display: '{count:1,id:"minecraft:diamond_sword"}'
+      grants:
+      - command:eco give %player% 1
+    - id: named
+      name: <b>Prism Cache</b>
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      display: '{count:1,id:"minecraft:chest"}'
+      lore:
+      - <gray>Opens to <white>riches</white></gray>
+      grants:
+      - command:eco give %player% 2
+    - id: blade
+      name: Corrupted Blade
+      icon: minecraft:netherite_sword
+      rarity: COMMON
+      weight: 1
+      grants:
+      - 'item:{count:1,id:"minecraft:netherite_sword"}'
+    - id: iron
+      name: Iron Ingot
+      icon: minecraft:iron_ingot
+      rarity: COMMON
+      weight: 1
+      grants:
+      - 'item:{count:5,id:"minecraft:iron_ingot"}'
+    - id: egg
+      name: Mob Spawner
+      icon: minecraft:spawner
+      rarity: COMMON
+      weight: 1
+      grants:
+      - 'item:{count:2,id:"minecraft:spawner"}'
+    - id: armour
+      name: Gear Pick
+      icon: minecraft:netherite_chestplate
+      rarity: COMMON
+      weight: 1
+      pick:
+      - weight: 1
+        grants:
+        - 'item:{count:1,id:"minecraft:netherite_chestplate"}'
+      - weight: 1
+        grants:
+        - command:say hi
+  vote_crate:
+    name: Vote Crate
+    currency: vote_key
+    price: 1
+    open_event: false
+    pool:
+    - id: head
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      display: '{count:1,id:"minecraft:player_head"}'
+      grants:
+      - command:eco give %player% 3
+    - id: helm
+      name: Voter Helm
+      icon: minecraft:iron_helmet
+      rarity: COMMON
+      weight: 1
+      grants:
+      - 'item:{count:1,id:"minecraft:iron_helmet"}'
+blocks:
+- world: spawn
+  x: 1
+  y: 2
+  z: 3
+  crate: chroma_crate
+- world: spawn
+  x: 4
+  y: 2
+  z: 3
+  crate: vote_crate
