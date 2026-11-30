@@ -718,30 +718,35 @@ def a9_hidden():
 
 a9_fails = [r for r in (a9_clean(), a9_no_snbt()) if r] + a9_refusals() + a9_open_many() + a9_hidden()
 
-# ---- Amendment 9 point 7: the real files through git from the mc-server K6 worktree at K7_SMP_REF. Absent worktree:
-# a failure, unless K7_ALLOW_NO_K6=1 says to skip on purpose.
-K6_WT = "F:/Work/minecraft/_orch-mc-server-20261129-smp-crates-K6"
+# ---- Amendment 9 point 7: the real files through git (read-only) from the mc-server repository at K7_SMP_REF. A ref that
+# does not resolve: a failure, unless K7_ALLOW_NO_K6=1 says to skip on purpose. Scope change (round 14): they were read
+# from the K6 unit worktree, which the K6 merge removed; same bytes, same assertions.
+SMP_GIT = facts.SMP_REPO
+
+
+def smp_ref_ok():
+    return subprocess.run(["git", "-C", SMP_GIT, "rev-parse", "--verify", "-q", f"{NEW_REF}^{{commit}}"], capture_output=True).returncode == 0
 VOTE_HEADS = ("chicken_spawner", "diamond", "elytra", "enchanted_golden_apple", "golden_carrot", "skeleton_spawner")
 
 
 def a9_real():
     """None when the real-file run holds, else the reason (Amendment 9 point 7)."""
     try:
-        if not pathlib.Path(K6_WT).exists():
-            assert os.environ.get("K7_ALLOW_NO_K6") == "1", f"the mc-server K6 worktree {K6_WT} is absent; set K7_ALLOW_NO_K6=1 to skip on purpose"
-            print(f"real listing: SKIPPED, no {K6_WT} (K7_ALLOW_NO_K6=1)")
+        if not smp_ref_ok():
+            assert os.environ.get("K7_ALLOW_NO_K6") == "1", f"the mc-server ref {NEW_REF} is not in {SMP_GIT}; set K7_ALLOW_NO_K6=1 to skip on purpose"
+            print(f"real listing: SKIPPED, no {NEW_REF} in {SMP_GIT} (K7_ALLOW_NO_K6=1)")
         else:
-            k6_repo = facts.Repo(K6_WT, NEW_REF, [])
+            k6_repo = facts.Repo(SMP_GIT, NEW_REF, [])
             assert k6_repo.git("cat-file", "-e", f"{k6_repo.sha}:{LISTING_PATH}", ok=True) is not None, \
-                f"{LISTING_PATH} is not committed at {NEW_REF} in {K6_WT}"
-            k6_bytes = subprocess.run(["git", "-C", K6_WT, "show", f"{NEW_REF}:{LOOT_PATH}"], capture_output=True, check=True).stdout
+                f"{LISTING_PATH} is not committed at {NEW_REF} in {SMP_GIT}"
+            k6_bytes = subprocess.run(["git", "-C", SMP_GIT, "show", f"{NEW_REF}:{LOOT_PATH}"], capture_output=True, check=True).stdout
             k6_listing = json.loads(k6_repo.text(LISTING_PATH))
             assert k6_listing["crates_sha256"] == sha256(k6_bytes), "the committed listing is not the export of the committed crates.yml"
             assert not re.search(r'"(weight|chance)"', k6_repo.text(LISTING_PATH), re.I), "the listing carries a weight"
             k6_loot = k6_repo.yaml(LOOT_PATH)
             k6_by = {lc["id"]: lc["rewards"] for lc in k6_listing["crates"]}
             saved_smp = facts.SMP_REPO
-            facts.SMP_REPO = K6_WT
+            facts.SMP_REPO = SMP_GIT
             try:
                 with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
                     k6_out = {t["id"]: t for t in facts.run(NEW_REF, facts.REFS["kit"], pathlib.Path(d))[0]}
@@ -999,15 +1004,15 @@ def a9e():
     if missing:
         out.append(f"A9e.7 README does not mention {missing}")
     # 1: the real SMP listing has exactly the table's key sets (a new exporter field fails here) and passes.
-    if pathlib.Path(K6_WT).exists():
+    if smp_ref_ok():
         try:
-            k6 = facts.Repo(K6_WT, NEW_REF, [])
+            k6 = facts.Repo(SMP_GIT, NEW_REF, [])
             if key_sets(json.loads(k6.text(LISTING_PATH))) != TABLE:
                 out.append(f"A9e.1 the real listing's key sets differ from the table: {key_sets(json.loads(k6.text(LISTING_PATH)))}")
         except Exception as e:  # noqa: BLE001
             out.append(f"A9e.1 real listing key sets: {type(e).__name__}: {e}")
     elif os.environ.get("K7_ALLOW_NO_K6") != "1":
-        out.append(f"A9e.1 real listing key sets: no {K6_WT}; set K7_ALLOW_NO_K6=1 to skip on purpose")
+        out.append(f"A9e.1 real listing key sets: no {NEW_REF} in {SMP_GIT}; set K7_ALLOW_NO_K6=1 to skip on purpose")
     return [r for r in out if r]
 
 
