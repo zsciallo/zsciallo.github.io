@@ -2,7 +2,7 @@
  "id": "gear-clusters",
  "title": "Clusters",
  "source": "mc-server:plugins/ChromaticCrafting/recipes/clusters.yml",
- "ref": "63529705",
+ "ref": "90c72ebf",
  "columns": [
   "Item",
   "Made from",

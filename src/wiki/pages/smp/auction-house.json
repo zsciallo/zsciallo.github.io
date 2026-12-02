@@ -3,45 +3,45 @@
   "half": "smp",
   "live": true,
   "icon": "gold_ingot",
-  "needs_owner_check": "Listing limits are left out: ChromaticAuctionHouse config.yml gives 75 active listings by default, but the store perks say 15/25/50 for VIP/VIP+/MVP. Rank fee discounts (fee-tiers) are left out because which ranks hold them was not confirmed. The coinflip house cut (rake) is left out on purpose as odds-adjacent. ChromaticHelp still calls /cf a flip against another player; coinflip.yml runs house flips only.",
-  "summary": "**Auction House and Market** is the SMP's trading hub at /ah, where players list items for sale and post buy orders.",
+  "summary": "**Auction House and Market** is the SMP's trading hub. Players sell gear to each other on /ah, and /market trades every basic item at a server price.",
   "infobox": [
     ["Server", "SMP"],
     ["Type", "Economy"],
-    ["Commands", "`/ah`, `/order`, `/orders`, `/cf`"],
+    ["Commands", "`/ah`, `/market`, `/sell`, `/cf`"],
     ["Listing time", "7 days"],
     ["Sale tax", "5%, paid by the seller"]
   ],
   "sections": [
     {"h": "Obtaining", "blocks": [
-      {"p": "The server also runs its own rotating shop and daily bounties, and `/cf` is a coin flip against the server."},
-      {"p": "Type `/ah` to browse what other players are selling, sorted into categories like spawners, ores, tools, armour, enchanted items, valuables, farming, mob drops, food, redstone, storage, blocks and potions. The live listings are also on [the auction house page](/auctions/)."}
+      {"p": "The server also runs its own listings and daily bounties, and `/cf` is a coin flip against the server."},
+      {"p": "Type `/ah` to browse what other players are selling: gear, enchanted books, potions and spawners. Basic items like wheat, cobblestone and diamonds trade on the Market with `/market`. Live prices for both are on [the auction house page](/auctions/)."}
+    ]},
+    {"h": "The Market", "blocks": [
+      {"p": "`/market` opens the Market. Every basic item has one price set by the server, and you buy or sell at once."},
+      {"ul": [
+        "Buying pushes an item's price up. Selling brings it back down.",
+        "The Market never runs out, and it buys back any basic item you bring.",
+        "Selling to the Market takes a 5% tax from what you receive. Ranks pay less.",
+        "`/sell` and the sell GUI pay the Market price. That is never less than the old fixed sell price.",
+        "Cosmetic blocks keep a fixed price and have no limit.",
+        "Gear, enchanted books, potions and spawners are not on the Market. They trade between players on `/ah`."
+      ]}
     ]},
     {"h": "Listings", "blocks": [
       {"ul": [
         "Listing an item is free. When it sells, 5% of the price is taken from what you receive, so a $100 sale pays you $95. Buyers pay nothing extra.",
         "Prices go from $10 to $1,000,000,000.",
         "A listing runs for 7 days.",
+        "Basic items cannot be listed. Sell them to the Market instead.",
         "Items you renamed on an anvil cannot be listed, except gear. A spawner's name must match the mob inside it.",
         "{{icon:shulker_box}} You can preview what is inside a shulker box before you buy it.",
         "Purchases that do not fit in your inventory wait in `/ah claim`."
       ]}
     ]},
-    {"h": "Buy orders", "blocks": [
-      {"p": "`/order` posts what you want and what you will pay per item. Your money is held until someone delivers, even while you are offline. `/orders` shows your own orders."},
-      {"ul": [
-        "Creating an order costs $100 plus 1% of its value, at least $100 and at most $50,000. The fee is not refunded.",
-        "You can have 10 open orders, each for up to 2,304 items, for up to 7 days.",
-        "{{icon:spawner}} Spawners can be ordered for any mob that has a spawner on this server.",
-        "Items survival cannot make, like spawn eggs or bedrock, cannot be ordered."
-      ]}
-    ]},
-    {"h": "Server market", "blocks": [
-      {"p": "`/ah market` is the server's own section."},
+    {"h": "Server listings and bounties", "blocks": [
       {"ul": [
         "{{icon:elytra}} **Server listings**: every 6 hours the server lists 6 items, 1 to 3 of each. They come from elytras, totems of undying, enchanted golden apples, netherite ingots and a random spawner. Prices follow what those items have recently sold for on the auction house.",
-        "{{icon:cobblestone}} **Bounties**: every day at 06:00 the server posts 6 bounties, buying things like cobblestone, cooked beef, oak logs, iron and gold ingots and ender pearls. Deliver with `/ah bounties` and you are paid on the spot. A bounty lasts 24 hours, and one player can earn up to $5,000,000 a day from them.",
-        "{{icon:diamond}} **The pool**: `/ah pool` buys and sells a few staples at a live price, such as diamonds, netherite and elytras."
+        "{{icon:cobblestone}} **Bounties**: every day at 06:00 the server posts 6 bounties, buying things like cobblestone, cooked beef, oak logs, iron and gold ingots and ender pearls. Deliver with `/ah bounties` and you are paid on the spot. A bounty lasts 24 hours, and one player can earn up to $5,000,000 a day from them."
       ]}
     ]},
     {"h": "Coinflip", "blocks": [
@@ -53,13 +53,18 @@
     ]},
     {"h": "Tips", "blocks": [
       {"ul": [
-        "Scamming is allowed on the SMP, and a hand-to-hand trade is not protected. Trade through `/ah` or a buy order, which hold both sides.",
-        "Money held in buy orders still counts toward your [death fee](/wiki/smp/keep-on-death/), so parking money in orders does not hide it.",
-        "The server shop (`/shop`, `/sell`) pays a fixed price. Other players usually pay more if you can wait."
+        "Scamming is allowed on the SMP, and a hand-to-hand trade is not protected. Trade through `/ah`, which holds both sides.",
+        "Unclaimed auction house money still counts toward your [death fee](/wiki/smp/keep-on-death/), so leaving money unclaimed does not hide it.",
+        "A Market price drops as players sell into it. If a price is low, wait for buyers to push it back up."
       ]}
     ]}
   ],
   "history": [
+    {"date": "2026-12-01", "text": "The Market sets one price per item: buying pushes it up and selling brings it back down."},
+    {"date": "2026-12-01", "text": "Buy orders and pools are retired. Open orders, held margin and listed Market items were returned to the inbox."},
+    {"date": "2026-12-01", "text": "Use /market to buy or sell any basic item at once; the Orders, Pools, Sell Prices and Cosmetic Blocks buttons are gone."},
+    {"date": "2026-12-01", "text": "/sell and the sell GUI now pay the Market price, never less than the old fixed price."},
+    {"date": "2026-12-01", "text": "The Market buys Uncommon and rarer items but does not sell them."},
     {"date": "2026-11-24", "text": "Plain items now show what the store pays for the stack under their name."},
     {"date": "2026-11-17", "text": "Server auctions now open at their reserve price."},
     {"date": "2026-10-07", "text": "Added the Server Market with daily bounties, server listings every 6 hours and server auctions for rares and spawners, and `/shop` now opens the Auction House hub."},

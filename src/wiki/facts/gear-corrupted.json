@@ -1,8 +1,8 @@
 {
  "id": "gear-corrupted",
  "title": "Corrupted gear",
- "source": "mc-server:plugins/ExcellentCrates/objects/reward/chroma_crate",
- "ref": "63529705",
+ "source": "mc-server:plugins/ChromaticLoot/crates.yml",
+ "ref": "90c72ebf",
  "columns": [
   "Piece",
   "Enchants",
@@ -11,47 +11,47 @@
  "rows": [
   [
    "Corrupted Axe",
-   "Efficiency V, Fortune III, Unbreaking III, Mending I",
+   "Efficiency V, Fortune III, Mending I, Unbreaking III",
    "Chroma Crate"
   ],
   [
    "Corrupted Blade",
-   "Sharpness V, Looting III, Fire Aspect II, Unbreaking III, Mending I",
+   "Fire Aspect II, Looting III, Mending I, Sharpness V, Unbreaking III",
    "Chroma Crate"
   ],
   [
    "Corrupted Boots",
-   "Protection IV, Unbreaking III, Feather Falling IV, Depth Strider III",
+   "Depth Strider III, Feather Falling IV, Protection IV, Unbreaking III",
    "Chroma Crate"
   ],
   [
    "Corrupted Chestplate",
-   "Protection IV, Unbreaking III, Thorns III",
+   "Protection IV, Thorns III, Unbreaking III",
    "Chroma Crate"
   ],
   [
    "Corrupted Elytra",
-   "Protection III, Unbreaking III, Mending I",
+   "Mending I, Protection III, Unbreaking III",
    "Chroma Crate"
   ],
   [
    "Corrupted Helmet",
-   "Protection IV, Unbreaking III, Respiration III, Aqua Affinity I",
+   "Aqua Affinity I, Protection IV, Respiration III, Unbreaking III",
    "Chroma Crate"
   ],
   [
    "Corrupted Leggings",
-   "Protection IV, Unbreaking III, Swift Sneak III",
+   "Protection IV, Swift Sneak III, Unbreaking III",
    "Chroma Crate"
   ],
   [
    "Corrupted Pickaxe",
-   "Efficiency V, Fortune III, Unbreaking III, Mending I",
+   "Efficiency V, Fortune III, Mending I, Unbreaking III",
    "Chroma Crate"
   ],
   [
    "Corrupted Shovel",
-   "Efficiency V, Fortune III, Unbreaking III, Mending I",
+   "Efficiency V, Fortune III, Mending I, Unbreaking III",
    "Chroma Crate"
   ]
  ],

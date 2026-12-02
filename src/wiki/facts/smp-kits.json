@@ -2,7 +2,7 @@
  "id": "smp-kits",
  "title": "Kits",
  "source": "mc-server:plugins/Essentials/kits.yml",
- "ref": "63529705",
+ "ref": "90c72ebf",
  "columns": [
   "Kit",
   "Command",
@@ -65,8 +65,8 @@
   "golden_shovel",
   "stone_sword",
   "heart_of_the_sea",
-  "tripwire_hook",
-  "tripwire_hook",
-  "tripwire_hook"
+  "ominous_trial_key",
+  "trial_key",
+  "trial_key"
  ]
 }

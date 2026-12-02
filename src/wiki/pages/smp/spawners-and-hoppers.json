@@ -3,7 +3,6 @@
   "half": "smp",
   "live": true,
   "icon": "spawner",
-  "needs_owner_check": "ChromaticHelp says a spawner cycles every 5 seconds; SmartSpawner config.yml at 63529705 says 20s, which this page follows. ChromaticHelp also describes four separate hopper upgrades; hoppers.yml has one combined 7-level ladder, which this page follows. Auto-sell chest timer and upgrade prices are left out (AutoSellChests config not read, and the help text gives both 10 and 5 minutes). How chunk hoppers are obtained (no crafting recipe) is not confirmed. The default hopper limit for players without a store rank is not known.",
   "summary": "**Spawners and Hoppers** are the SMP's money farm: stacking spawners that store drops and XP, and hoppers that move the drops to a chest.",
   "infobox": [
     ["Server", "SMP"],
@@ -22,7 +21,7 @@
         "{{icon:chest}} The Spawner Crate. See [Crates and Keys](/wiki/smp/crates/).",
         "Heartwood mobs and dungeon crates. See [Dungeons](/wiki/smp/dungeons/).",
         "Crafting at `/craft` with Blank Spawners. See [Crafting and Upgrades](/wiki/smp/crafting/).",
-        "Other players on `/ah` or through a buy order, and the server market. See [Auction House and Market](/wiki/smp/auction-house/)."
+        "Other players on `/ah`, and the server's own listings. See [Auction House and Market](/wiki/smp/auction-house/)."
       ]}
     ]},
     {"h": "Spawners", "blocks": [
@@ -57,7 +56,7 @@
         "{{icon:chest}} You can place 2 auto-sell chests, 5 with VIP, 10 with VIP+ and 15 with MVP.",
         "The Prismatic rank gives one, and the [store](/store/) sells them."
       ]},
-      {"p": "Or sell by hand with `/sell`, or list the drops on `/ah`."}
+      {"p": "Or sell by hand with `/sell`, which pays the Market price."}
     ]},
     {"h": "Tips", "blocks": [
       {"ul": [

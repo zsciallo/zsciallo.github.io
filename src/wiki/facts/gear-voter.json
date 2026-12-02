@@ -1,8 +1,8 @@
 {
  "id": "gear-voter",
  "title": "Voter armour",
- "source": "mc-server:plugins/ExcellentCrates/objects/reward/vote_crate",
- "ref": "63529705",
+ "source": "mc-server:plugins/ChromaticLoot/crates.yml",
+ "ref": "90c72ebf",
  "columns": [
   "Piece",
   "Enchants",

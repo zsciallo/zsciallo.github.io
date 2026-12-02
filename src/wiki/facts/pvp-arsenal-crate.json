@@ -2,7 +2,7 @@
  "id": "pvp-arsenal-crate",
  "title": "Arsenal Crate",
  "source": "mc-kit:plugins/ChromaticLoot/crates.yml",
- "ref": "2661261",
+ "ref": "d67b541",
  "columns": [
   "Tier",
   "Contents"

@@ -2,7 +2,7 @@
  "id": "pvp-modifiers",
  "title": "Arena modifiers",
  "source": "mc-kit:plugins/ChromaticArena/modifiers.yml",
- "ref": "2661261",
+ "ref": "d67b541",
  "columns": [
   "Modifier",
   "What it does"

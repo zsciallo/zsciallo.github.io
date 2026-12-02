@@ -2,7 +2,7 @@
  "id": "pvp-shop",
  "title": "Arena shop",
  "source": "mc-kit:plugins/ChromaticArena/shop.yml",
- "ref": "2661261",
+ "ref": "d67b541",
  "columns": [
   "Item",
   "Price"

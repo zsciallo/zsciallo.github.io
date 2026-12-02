@@ -2,7 +2,7 @@
  "id": "pvp-divisions",
  "title": "Ranked tiers",
  "source": "mc-kit:plugins/ChromaticArena/seasons.yml",
- "ref": "2661261",
+ "ref": "d67b541",
  "columns": [
   "Tier",
   "Rating",

@@ -4,7 +4,6 @@
   "live": true,
   "icon": "recovery_compass",
   "image": {"src": "/store/icons/living_prism/living_prism_chestplate.png", "alt": "A Living Prism Chestplate"},
-  "needs_owner_check": "The killer's 80% share of the death fee is written as a game rule from ChromaBound config.yml (killer-payout: 80); confirm it is fine to show on the wiki.",
   "summary": "**Keep-on-Death Gear** is the SMP rule that Chromatic, Halloween and Living Prism gear stays with you when you die.",
   "infobox": [
     ["Server", "SMP"],
@@ -33,7 +32,7 @@
         "Dungeon: 0.1%, at most $100,000.",
         "If a player killed you, they get 80% of your fee. This does not happen at spawn, where the fee is charged but nobody is paid.",
         "Logging out during PvP combat kills you and costs 5% of your balance. Outside spawn, 80% of it goes to your last opponent.",
-        "The fee never takes you below $0. Money held in auction house buy orders and unclaimed auction money counts as part of your balance."
+        "The fee never takes you below $0. Unclaimed auction house money counts as part of your balance."
       ]}
     ]},
     {"h": "Tips", "blocks": [

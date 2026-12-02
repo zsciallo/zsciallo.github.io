@@ -2,7 +2,7 @@
  "id": "gear-prisms",
  "title": "Apex prisms",
  "source": "mc-server:plugins/ChromaticCrafting/recipes/apex.yml",
- "ref": "63529705",
+ "ref": "90c72ebf",
  "columns": [
   "Item",
   "Made from",

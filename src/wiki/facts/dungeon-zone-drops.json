@@ -2,7 +2,7 @@
  "id": "dungeon-zone-drops",
  "title": "Drops by area",
  "source": "mc-server:plugins/ChromaticDungeons/loot.yml",
- "ref": "63529705",
+ "ref": "90c72ebf",
  "columns": [
   "Area",
   "Mini boss",

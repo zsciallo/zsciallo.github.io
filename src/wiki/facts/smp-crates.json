@@ -1,8 +1,8 @@
 {
  "id": "smp-crates",
  "title": "Crates",
- "source": "mc-server:plugins/ExcellentCrates/objects/crate",
- "ref": "63529705",
+ "source": "mc-server:plugins/ChromaticLoot/crates.yml",
+ "ref": "90c72ebf",
  "columns": [
   "Crate",
   "Key",
@@ -32,20 +32,20 @@
   [
    "Spawner Crate",
    "Crate Key",
-   "Spawner Key x5, Spawner Key x3, Spawner Key x2, Spawner Key, Warden Spawner, Shulker Spawner, Iron Golem Spawner, Evoker Spawner, Wither Skeleton Spawner, Witch Spawner, Ghast Spawner, Creeper Spawner, Breeze Spawner, Blaze Spawner, Enderman Spawner, Slime Spawner, Magma Cube Spawner, 1,500 Prism Shards, 2,000 Prism Shards, Piglin Spawner"
+   "Spawner Key x5, Spawner Key x3, Spawner Key x2, Spawner Key, Warden Spawner, Shulker Spawner x2, Iron Golem Spawner, Evoker Spawner x2, Wither Skeleton Spawner x2, Witch Spawner x4, Witch Spawner x3, Shulker Spawner, Ghast Spawner x5, Creeper Spawner x8, Breeze Spawner x7, Blaze Spawner x5, Enderman Spawner x5, Slime Spawner x4, Evoker Spawner, Witch Spawner x2, Ghast Spawner x4, Creeper Spawner x6, Breeze Spawner x5, Blaze Spawner x4, Enderman Spawner x4, Wither Skeleton Spawner, Ghast Spawner x3, Magma Cube Spawner x3, Slime Spawner x3, Creeper Spawner x4, Breeze Spawner x3, Blaze Spawner x3, Enderman Spawner x3, Ghast Spawner x2, Magma Cube Spawner x2, Slime Spawner x2, Creeper Spawner x3, Breeze Spawner x2, Blaze Spawner x2, Enderman Spawner x2, Witch Spawner, 1,500 Prism Shards, 2,000 Prism Shards, Piglin Spawner, Piglin Spawner x2, Piglin Spawner x3"
   ],
   [
    "Vote Crate",
    "Vote Key",
-   "Spawner Crate Key, Chroma Key, KOTH Starter, Elytra, Netherite Scrap x2, $100,000, Netherite Scrap Big x4, Diamond Kit, Voter Helmet, Voter Chestplate, Voter Leggings, Voter Boots, Smithing Template, Diamond x12, Chicken Spawner, Skeleton Spawner, Creeper Spawner, Blaze Spawner, Enderman Spawner, Enchanted Golden Apple x4, Golden Carrot x32, 200 Claim Blocks, Iron Block x8, Gold Ingot x16, Shard Key, Shard of Night, Shard of Hunger, Shard of Luck, 250 Prism Shards, 500 Prism Shards"
+   "Spawner Crate Key, Chroma Key, KOTH Starter, Elytra, Netherite Scrap x2, $100,000, Netherite Scrap x4, Diamond Kit, Voter Helmet, Voter Chestplate, Voter Leggings, Voter Boots, Netherite Upgrade, Diamond x12, Chicken Spawner, Skeleton Spawner, Creeper Spawner, Blaze Spawner, Enderman Spawner, Enchanted Golden Apple x4, Golden Carrot x32, 200 Claim Blocks, Block of Iron x8, Gold Ingot x16, Shard Key, Shard of Night, Shard of Hunger, Shard of Luck, 250 Prism Shards, 500 Prism Shards"
   ]
  ],
  "icons": [
-  "tripwire_hook",
+  "trial_key",
   "ominous_trial_key",
   "nether_star",
   "heart_of_the_sea",
-  "tripwire_hook",
+  "ominous_trial_key",
   "tripwire_hook"
  ]
 }

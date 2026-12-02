@@ -2,7 +2,7 @@
  "id": "pvp-augments",
  "title": "Arena augments",
  "source": "mc-kit:plugins/ChromaticArena/augments.yml",
- "ref": "2661261",
+ "ref": "d67b541",
  "columns": [
   "Augment",
   "Rarity",

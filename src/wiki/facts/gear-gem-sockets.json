@@ -2,7 +2,7 @@
  "id": "gear-gem-sockets",
  "title": "Gem sockets",
  "source": "mc-server:plugins/ChromaticCrafting/gems.yml",
- "ref": "63529705",
+ "ref": "90c72ebf",
  "columns": [
   "Armour",
   "Sockets"

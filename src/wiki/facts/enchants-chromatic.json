@@ -2,7 +2,7 @@
  "id": "enchants-chromatic",
  "title": "Chromatic gear enchants",
  "source": "mc-server:plugins/AdvancedEnchantments/enchantments.yml",
- "ref": "63529705",
+ "ref": "90c72ebf",
  "columns": [
   "Enchant",
   "Max level",
