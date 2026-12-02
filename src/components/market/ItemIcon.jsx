@@ -14,8 +14,8 @@ export function ItemIcon({ item, size = 34 }) {
   const [failed, setFailed] = useState(false);
   const style = `width:${size}px;height:${size}px`;
 
-  // A pool can trade a custom item with no sprite to point at, and says so with
-  // a null id rather than a URL that is known to 404.
+  // An entry for a custom item has no sprite to point at, and says so with a
+  // null id rather than a URL that is known to 404.
   if (failed || !item.id) {
     const h = hue(item.id ?? item.materialName);
     return (

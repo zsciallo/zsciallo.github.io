@@ -31,7 +31,7 @@ export const KEEP_TAGS = [
   { sel: '.pvp-tier, .mode-live-tier, [class*="tier-"], .pvp-rung, .pvp-medal', tag: 'tier colours' },
   { sel: '[class*="rarity"]', tag: 'rarity colours' },
   { sel: '.rank-step, .pkg-modal--rank, [class*="rank-"]', tag: 'rank colours' },
-  { sel: '.status-badge, [class*="status"], .pool-card .up, .pool-card .down, [class*="--up"], [class*="--down"], .pos, .neg', tag: 'status / up-down colours' },
+  { sel: '.status-badge, [class*="status"], [class*="--up"], [class*="--down"], .pos, .neg', tag: 'status / up-down colours' },
   { sel: '.chart-tick, .chart-axis-label, .chart-legend, [class*="legend"]', tag: 'chart labels' },
   { sel: '.store-tooltip', tag: 'Minecraft tooltip' },
 ];
@@ -104,9 +104,8 @@ export const SECONDARY = [
   { sel: '.market-toggle:not(.active), .market-more', name: 'market press layer (.market-toggle, .market-more)' },
 ];
 
-/** B8: the series hues, pinned (src/components/market/chart.js SERIES and CandleChart.jsx INDICATORS). */
+/** B8: the series hues, pinned (src/components/market/chart.js SERIES). */
 export const SERIES_PIN = { price: '#ab68f2', floor: '#1ba873', up: '#3fcf8e', down: '#f2707c', flat: '#7f6ea6' };
-export const INDICATOR_PIN = { ma7: '#f5c451', ma25: '#4fa3f7', boll: '#e07be0' };
 /** B8: chart parts whose colour must be a theme token: [selector, property]. */
 export const CHART_PARTS = [['.chart-grid', 'stroke'], ['.chart-axis', 'stroke'], ['.chart-tick', 'fill'], ['.chart-axis-label', 'fill']];
 

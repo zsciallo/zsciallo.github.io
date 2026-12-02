@@ -38,9 +38,9 @@ export function MarketTicker() {
       <div class="tape-head">
         <h2 class="tape-title">TODAY’S TOP MOVERS</h2>
         {/* Both rows measure today, by the only method their side of the
-            economy supports: a pool quotes continuously, so its move is 24
-            hours of quotes; an item trades a few times a day, so its move is
-            today against the week behind it. */}
+            economy supports: the Market always has a price, so its move is 24
+            hours of prices; an auction item trades a few times a day, so its
+            move is today against the week behind it. */}
         {state.data && (
           <span class="tape-when">updated {ago(state.data.fetchedAt)}</span>
         )}
@@ -82,7 +82,7 @@ const magnitude = (change) => `${Math.round(Math.abs(change) * 10) / 10}%`;
 /** Every entry links to the market it came from, so the tape is a way in. */
 const href = (entry) =>
   entry.kind === 'market'
-    ? `/auctions/?tab=markets&pool=${encodeURIComponent(entry.key)}`
+    ? `/auctions/?market=${encodeURIComponent(entry.key)}`
     : `/auctions/?item=${encodeURIComponent(entry.key)}`;
 
 function Cell({ entry, tone }) {

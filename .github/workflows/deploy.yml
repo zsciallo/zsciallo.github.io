@@ -67,11 +67,10 @@ jobs:
           mkdir -p public/market/items
           cp .last-deploy/market/index.json   public/market/
           cp .last-deploy/market/meta.json    public/market/
-          # Added after the first deploys, and the pools and futures tabs both
-          # render an empty state without them, so a snapshot that predates
-          # them is still worth republishing.
-          cp .last-deploy/market/pools.json   public/market/ 2>/dev/null || true
-          cp .last-deploy/market/futures.json public/market/ 2>/dev/null || true
+          # Added after the first deploys. The Market tab renders an empty
+          # state without stockroom.json, so a snapshot that predates it is
+          # still worth republishing.
+          cp .last-deploy/market/stockroom.json public/market/ 2>/dev/null || true
           cp .last-deploy/market/ticker.json  public/market/ 2>/dev/null || true
           cp .last-deploy/market/sellers.json public/market/ 2>/dev/null || true
           cp -r .last-deploy/market/items/.   public/market/items/

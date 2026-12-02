@@ -178,7 +178,7 @@ import { fileURLToPath } from 'node:url';
 import { FREEZE_ANIMATIONS, ROOT, findChrome, sleep } from './visual_check.mjs';
 import { STATES, contrastOf, openState, withBrowser } from './card_style_check.mjs';
 import { ALLOW as LITERAL_ALLOW, hslOf, isPurpleRgb, purpleLiterals, scan as scanLiterals, scanProblems, stripComments } from './palette_scan.mjs';
-import { TIER_LABELS, TIER_HUE_LABELS, TIER_HUE_TOLERANCE, TIER_ACHROMATIC, EYEBROW_TOKEN, CHART_PARTS, CHROME_DARK, CHROME_LUM, FOCUS_READ, FOCUS_TABS, INDICATOR_PIN, KEEP_TAGS, LARGE_MIN, LARGE_PX, LAYER_ROOTS, NON_TEXT_MIN, PURPLE_ALLOW, SECONDARY, SELECTED, SERIES_PIN, TEXT_MIN, WALK, BUTTON_READ } from './palette_page.mjs';
+import { TIER_LABELS, TIER_HUE_LABELS, TIER_HUE_TOLERANCE, TIER_ACHROMATIC, EYEBROW_TOKEN, CHART_PARTS, CHROME_DARK, CHROME_LUM, FOCUS_READ, FOCUS_TABS, KEEP_TAGS, LARGE_MIN, LARGE_PX, LAYER_ROOTS, NON_TEXT_MIN, PURPLE_ALLOW, SECONDARY, SELECTED, SERIES_PIN, TEXT_MIN, WALK, BUTTON_READ } from './palette_page.mjs';
 
 export const THEME_KEY = 'chromabit:theme';
 export const THEMES = ['dark', 'light'];
@@ -356,7 +356,6 @@ function staticChecks(dist, base) {
 // --------------------------------------------------------------- literals --
 
 const SERIES_SRC = join(ROOT, 'src', 'components', 'market', 'chart.js');
-const INDICATOR_SRC = join(ROOT, 'src', 'components', 'market', 'CandleChart.jsx');
 function literalChecks() {
   const hits = scanLiterals();
   const problems = scanProblems(hits);
@@ -370,10 +369,9 @@ function literalChecks() {
   check(`literals allow list: every entry (${LITERAL_ALLOW.length}) still matches a literal`, problems.filter((x) => x.startsWith('stale')));
   // B8: the series hues are unchanged.
   const series = existsSync(SERIES_SRC) ? readFileSync(SERIES_SRC, 'utf-8') : '';
-  const ind = existsSync(INDICATOR_SRC) ? readFileSync(INDICATOR_SRC, 'utf-8') : '';
-  check('literals chart series hues unchanged (chart.js SERIES, CandleChart.jsx INDICATORS)', [
+  // Run 20261125-market U7: CandleChart.jsx and its INDICATORS went with the pools tab; SERIES stays pinned.
+  check('literals chart series hues unchanged (chart.js SERIES)', [
     ...Object.entries(SERIES_PIN).map(([k, v]) => (new RegExp(`\\b${k}\\s*:\\s*'${v}'`, 'i').test(series) ? null : `SERIES.${k} is not ${v}`)),
-    ...Object.entries(INDICATOR_PIN).map(([k, v]) => (new RegExp(`id:\\s*'${k}'[^}]*colour:\\s*'${v}'`, 'i').test(ind) ? null : `INDICATORS ${k} is not ${v}`)),
   ]);
 }
 
@@ -1077,7 +1075,7 @@ async function walkOne(b, origin, job, args) {
       const tokP = w.chart.parts.filter((x) => !x.token).map((x) => `${x.sel} ${x.prop} ${x.css} is no theme token`);
       lines.push([`chart ${id} grid, axis and labels from tokens (${w.chart.parts.length} parts)`, fmtList([...new Set(tokP)])]);
       const fill = w.chart.fill;
-      lines.push([`chart ${id} series hues >= ${NON_TEXT_MIN}:1 on the chart card fill`, !fill ? [`no single fill behind the chart (${w.chart.fillCss})`] : Object.entries({ ...SERIES_PIN, ...INDICATOR_PIN }).map(([k, v]) => [k, v, contrastOf(hexRgb(v), fill)]).filter(([, , r]) => r < NON_TEXT_MIN).map(([k, v, r]) => `${k} ${v} is ${r.toFixed(2)}:1 on ${rgbS(fill)}`)]);
+      lines.push([`chart ${id} series hues >= ${NON_TEXT_MIN}:1 on the chart card fill`, !fill ? [`no single fill behind the chart (${w.chart.fillCss})`] : Object.entries(SERIES_PIN).map(([k, v]) => [k, v, contrastOf(hexRgb(v), fill)]).filter(([, , r]) => r < NON_TEXT_MIN).map(([k, v, r]) => `${k} ${v} is ${r.toFixed(2)}:1 on ${rgbS(fill)}`)]);
     }
     // Behind an open modal or drawer the page cannot be hovered: secondary controls are judged where no layer is open.
     if (width === 1280 && want(args, 'buttons') && w.root === 'body')

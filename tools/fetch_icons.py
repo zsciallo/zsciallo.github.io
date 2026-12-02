@@ -1,6 +1,6 @@
 """Vendor the item textures the marketplace needs.
 
-Reads the materials named in the generated market index and pool list and pulls
+Reads the materials named in the generated market index and Market list and pulls
 one sprite per material into public/market/icons/. Vendoring rather than
 hot-linking keeps
 the page free of a third-party runtime dependency and keeps the icons working
@@ -46,7 +46,7 @@ def main():
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", default=os.path.join(here, "public", "market", "index.json"))
-    ap.add_argument("--pools", default=os.path.join(here, "public", "market", "pools.json"))
+    ap.add_argument("--stockroom", default=os.path.join(here, "public", "market", "stockroom.json"))
     ap.add_argument("--store", default=os.path.join(here, "src", "data", "storeContent.json"))
     ap.add_argument("--out", default=os.path.join(here, "public", "market", "icons"))
     ap.add_argument("--force", action="store_true", help="re-download sprites already on disk")
@@ -59,11 +59,12 @@ def main():
         with open(args.index, encoding="utf-8") as fh:
             materials |= {item["id"] for item in json.load(fh)["items"]}
 
-    # A pool can trade a custom item that never reaches the auction house, so
-    # its sprite is not implied by the index.
-    if os.path.exists(args.pools):
-        with open(args.pools, encoding="utf-8") as fh:
-            materials |= {pool["icon"] for pool in json.load(fh)["pools"] if pool["icon"]}
+    # Basic items trade on the Market and are no longer listed on the auction
+    # house, so their sprites are not implied by the index. The document is
+    # absent until the Market ships.
+    if os.path.exists(args.stockroom):
+        with open(args.stockroom, encoding="utf-8") as fh:
+            materials |= {item["key"] for item in json.load(fh).get("items", [])}
 
     # The store's package descriptions show item icons too (crate rewards, kit
     # contents). The generated content lists every vanilla sprite it refers to.

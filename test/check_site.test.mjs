@@ -81,7 +81,7 @@ const SMP_CARD =
   '<article class="mode-card" data-mode-card="smp">' +
   '<figure class="mode-banner" data-banner="smp">' + SMP_SHOT + '<figcaption>Smuk_\'s Baddies</figcaption></figure>' +
   '<h2 class="mode-title">ECONOMY SMP</h2>' +
-  '<p class="mode-desc">Survival with a player-run market. Claims, custom spawners, King of the Hill.</p>' +
+  '<p class="mode-desc">Survival with a player-run economy. Claims, custom spawners, King of the Hill.</p>' +
   '<div class="mode-live" data-live="movers"></div>' +
   '<a class="mode-enter" href="/smp/">EXPLORE THE SMP</a><button type="button" class="smp-copy" data-copy-ip>COPY IP</button>' +
   '</article>';
@@ -2357,6 +2357,15 @@ ${r.out}`);
   expectFail('wiki: the unpublished page in the sitemap', mutate('sitemap.xml', '</urlset>', `${sitemapLine('/wiki/smp/unpublished/')}</urlset>`), 'seo-sitemap', 'lists ["https://chromabit.us/wiki/smp/unpublished/"], which are not indexable pages');
   expectFail('wiki: an article not in the sitemap', mutate('sitemap.xml', sitemapLine('/wiki/smp/sample/'), ''), 'seo-sitemap', 'lacks ["https://chromabit.us/wiki/smp/sample/"]');
   expectFail('wiki: wrong article title', mutate(WA, '<title>Sample Page | Chromabit Wiki</title>', '<title>Sample Page | Chromabit</title>'), 'subpage-titles', '/wiki/smp/sample/ title is');
+  // Run 20261125-market U7 (AC3): no built page shows a retired feature (buy orders, pools, futures).
+  // An extra page is not a known route, so only retired-features reads it.
+  const extra = (body) => ({ ...goodSite(), 'extra/index.html': `<!doctype html><html><head><title>x</title></head><body><div id="app"><main><p>${body}</p></main></div></body></html>` });
+  expectFail('retired: a page that names pools', extra('Liquidity pools are an exchange.'), 'retired-features', 'extra/index.html shows 1 retired term');
+  expectFail('retired: futures, a buy order and /order', extra('Trade futures, post a Buy Order with <code>/order</code>.'), 'retired-features', 'extra/index.html shows 3 retired terms');
+  {
+    const r = runOn(extra('Bogmaw spits mud pools. Sort the border in order: and/or reorder.'));
+    check('retired: an allowed string and unrelated words pass', r.code === 0, r.out);
+  }
 } finally {
   rmSync(tmpRoot, { recursive: true, force: true });
 }

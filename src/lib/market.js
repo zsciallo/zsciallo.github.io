@@ -54,8 +54,8 @@ async function getJson(path) {
 export const fetchIndex = () => getJson('/index.json');
 export const fetchMeta = () => getJson('/meta.json');
 export const fetchItem = (key) => getJson(itemPath(key));
-export const fetchPools = () => getJson('/pools.json');
-export const fetchFutures = () => getJson('/futures.json');
+// The Market: one server price per basic item. Absent until the plugin ships.
+export const fetchStockroom = () => getJson('/stockroom.json');
 export const fetchTicker = () => getJson('/ticker.json');
 // Every live listing plus the last week of sales, across items (the Recent
 // Listings tab), and the seller uuid -> name map the API box maintains.
@@ -85,6 +85,11 @@ export function money(value, { compact = true } = {}) {
   }
   return `$${value < 10 ? value.toFixed(2).replace(/\.?0+$/, '') : Math.round(value).toLocaleString('en-US')}`;
 }
+
+/** Market prices: basic items cost cents, so the rounding money() does for
+ *  auction prices would show wheat's buy and sell price as the same number. */
+export const exactMoney = (value) =>
+  (value == null ? '-' : value < 100 ? `$${value.toFixed(2)}` : money(value, { compact: value >= 1e5 }));
 
 export function count(value) {
   if (value == null) return '-';
@@ -196,24 +201,3 @@ export function matches(item, query) {
   ].filter(Boolean).join(' ').toLowerCase();
   return query.toLowerCase().split(/\s+/).filter(Boolean).every((term) => haystack.includes(term));
 }
-
-// ─── exchange pools ───
-
-/**
- * Whether a market is a market at all.
- *
- * Admin tests and abandoned configurations sit in the same table as the real
- * pools, and one that holds nothing and has never traded is neither a price nor
- * a place to get one. Both figures have to be zero: a pool drained to empty
- * after real trading still belongs on the page.
- *
- * Filtered here rather than in the generator so the documents stay a faithful
- * dump of what the server has; this is a presentation call.
- */
-export const poolIsReal = (pool) => pool.depth > 0 || pool.tradesAll > 0;
-
-/** A real market that is quoting right now. */
-export const poolIsOpen = (pool) => !pool.halted && pool.depth > 0;
-
-export const units = (value) =>
-  value == null ? '-' : value.toLocaleString('en-US');

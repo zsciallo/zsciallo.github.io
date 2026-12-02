@@ -16,6 +16,9 @@ public/market/meta.json
 public/market/sellers.json
 public/market/pools.json
 public/market/futures.json
+public/market/stockroom.json
+public/market/listings.json
+public/market/names.json
 public/market/ticker.json
 public/market/items/
 

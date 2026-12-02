@@ -1,47 +1,46 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { ago, count, matches, SORTS } from '../lib/market';
-import { useFutures, useListings, useMarketIndex, useMarketItem, useNames, usePools } from '../hooks/useMarket';
+import { useListings, useMarketIndex, useMarketItem, useNames, useStockroom } from '../hooks/useMarket';
 import { MarketList } from '../components/market/MarketList';
 import { ItemDetail } from '../components/market/ItemDetail';
 import { RecentListings } from '../components/market/RecentListings';
-import { PoolsPanel } from '../components/market/PoolsPanel';
-import { FuturesPanel } from '../components/market/FuturesPanel';
+import { StockroomPanel } from '../components/market/StockroomPanel';
 import { Footer } from '../components/Footer';
 import { NavBar } from '../components/NavBar';
 import { MotionRoot } from '../lib/motion';
 
 const PAGE_SIZE = 40;
 
-// The three halves of the economy, in the order a reader meets them: what
-// players sell each other, what the server will always trade, and what you can
-// bet on either doing next.
+// The Market (the server's price for every basic item) comes first: it is what
+// /sell pays. The other two tabs are what players sell each other.
 const TABS = [
+  { id: 'market', label: 'MARKET' },
   { id: 'items', label: 'ITEMS' },
   { id: 'listings', label: 'RECENT LISTINGS' },
-  { id: 'markets', label: 'MARKETS' },
-  { id: 'futures', label: 'FUTURES' },
 ];
 
-/** Which tab is open, and which item, pool or seller inside it, live in the
- *  query string, so any of them is linkable and the browser's back button does
- *  the obvious thing. An item link implies the tab that shows items. */
+/** Which tab is open, and which item or seller inside it, live in the query
+ *  string, so any of them is linkable and the browser's back button does the
+ *  obvious thing. An item link implies its tab: ?item= is an auction item,
+ *  ?market= a Market item. */
 function readView() {
-  if (typeof window === 'undefined') return { tab: 'items', key: null, pool: null, player: null };
+  if (typeof window === 'undefined') return { tab: 'market', key: null, stock: null, player: null };
   const params = new URLSearchParams(window.location.search);
   const key = params.get('item');
+  const stock = key ? null : params.get('market');
   const named = TABS.find((tab) => tab.id === params.get('tab'));
   return {
-    tab: key || !named ? 'items' : named.id,
+    tab: key ? 'items' : stock || !named ? 'market' : named.id,
     key,
-    pool: params.get('pool'),
+    stock,
     player: params.get('player'),
   };
 }
 
-const search = ({ tab, key, pool, player }) => {
+const search = ({ tab, key, stock, player }) => {
   if (key) return `?item=${encodeURIComponent(key)}`;
-  if (tab === 'items') return '';
-  if (pool) return `?tab=${tab}&pool=${encodeURIComponent(pool)}`;
+  if (stock) return `?market=${encodeURIComponent(stock)}`;
+  if (tab === 'market') return '';
   if (player) return `?tab=${tab}&player=${encodeURIComponent(player)}`;
   return `?tab=${tab}`;
 };
@@ -55,11 +54,8 @@ export function AuctionsPage() {
   const [limit, setLimit] = useState(PAGE_SIZE);
 
   const detail = useMarketItem(view.key);
-  // Both documents are a good deal larger than the tab that opens them is
-  // likely to be read, so neither is fetched until it is. Futures settle
-  // against the pool mids and chart them, so that tab needs both.
-  const pools = usePools(view.tab === 'markets' || view.tab === 'futures');
-  const futures = useFutures(view.tab === 'futures');
+  // Neither document is fetched until its tab is open.
+  const stockroom = useStockroom(view.tab === 'market');
   const listings = useListings(view.tab === 'listings');
   // Seller names for every table on the page; loads once, in the background.
   useNames();
@@ -81,8 +77,8 @@ export function AuctionsPage() {
     if (top) window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const open = (key) => go({ tab: 'items', key, pool: null, player: null }, { top: true });
-  const back = () => go({ tab: 'items', key: null, pool: null, player: null });
+  const open = (key) => go({ tab: 'items', key, stock: null, player: null }, { top: true });
+  const back = () => go({ tab: 'items', key: null, stock: null, player: null });
 
   const visible = useMemo(() => {
     const rank = (SORTS.find((s) => s.id === sort) ?? SORTS[0]).key;
@@ -114,7 +110,6 @@ export function AuctionsPage() {
                 <b>{count(meta.itemCount)}</b> items ·
                 <b> {count(meta.salesRecorded)}</b> sales ·
                 <b> {count(meta.activeListings)}</b> listed ·
-                {meta.poolCount ? <><b> {meta.poolCount}</b> pools · </> : null}
                 updated {ago(meta.fetchedAt ?? meta.generatedAt)} ·
                 last trade {ago(meta.generatedAt)}
               </p>
@@ -128,26 +123,20 @@ export function AuctionsPage() {
               {TABS.map((tab) => (
                 <button key={tab.id} type="button" role="tab" aria-selected={view.tab === tab.id}
                   class={`market-tab${view.tab === tab.id ? ' active' : ''}`}
-                  onClick={() => go({ tab: tab.id, key: null, pool: null, player: null })}>
+                  onClick={() => go({ tab: tab.id, key: null, stock: null, player: null })}>
                   {tab.label}
-                  {/* meta knows whether the desk is open without loading the
-                      futures document, so the tab can say so up front. */}
-                  {tab.id === 'futures' && meta && meta.futuresLive === false && (
-                    <span class="market-tab-flag">soon</span>
-                  )}
                 </button>
               ))}
             </div>
 
             {view.tab === 'listings' && (
               <RecentListings {...listings} now={now} player={view.player} onOpen={open}
-                onPlayer={(player) => go({ tab: 'listings', key: null, pool: null, player: player || null })} />
+                onPlayer={(player) => go({ tab: 'listings', key: null, stock: null, player: player || null })} />
             )}
-            {view.tab === 'markets' && (
-              <PoolsPanel {...pools} now={now} openId={view.pool}
-                onOpen={(pool) => go({ tab: 'markets', key: null, pool, player: null })} />
+            {view.tab === 'market' && (
+              <StockroomPanel {...stockroom} openKey={view.stock}
+                onOpen={(stock) => go({ tab: 'market', key: null, stock, player: null }, { top: Boolean(stock) })} />
             )}
-            {view.tab === 'futures' && <FuturesPanel {...futures} pools={pools} now={now} />}
 
             {view.tab === 'items' && (view.key ? (
               <ItemDetail item={detail.item} now={now} loading={detail.loading}

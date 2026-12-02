@@ -119,7 +119,7 @@ export function ModeCards() {
         </div>
         <div class="mode-body">
           <h3 class="mode-title">ECONOMY SMP</h3>
-          <p class="mode-desc">Survival with a player-run market. Claims, custom spawners, King of the Hill.</p>
+          <p class="mode-desc">Survival with a player-run economy. Claims, custom spawners, King of the Hill.</p>
           <TopMovers />
           <div class="mode-actions">
             <ArcadeButton href="/smp/" variant="primary" size="sm">EXPLORE THE SMP</ArcadeButton>

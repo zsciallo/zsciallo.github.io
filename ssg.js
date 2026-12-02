@@ -13,9 +13,9 @@ import { factIds, wikiFacts, wikiPages } from './src/wiki/index.js';
 // database, falling back to the last deployed snapshot if it is unreachable,
 // so reaching this point means both of those went wrong.
 //
-// Only the items tab is required. The pools and futures documents are newer
-// than the first deploys and each tab renders an explicit empty state without
-// one, which beats refusing to publish the rest of the site over it.
+// Only the items tab is required. The Market document (stockroom.json) is
+// newer than the first deploys and its tab renders an explicit empty state
+// without it, which beats refusing to publish the rest of the site over it.
 const required = ['dist/market/index.json', 'dist/market/meta.json'];
 
 const pages = [

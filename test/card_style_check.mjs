@@ -183,6 +183,12 @@ const clickText = (sel, text) => `(() => { const el = [...document.querySelector
 const type = (sel, text) => `(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) return false; el.focus(); el.value = ${JSON.stringify(text)}; el.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`;
 /** Waits (up to 5 s) for a selector to render, then true; false if it never does. */
 const waitFor = (sel) => `(async () => { for (let i = 0; i < 50; i++) { const el = document.querySelector(${JSON.stringify(sel)}); if (el && el.getClientRects().length) return true; await new Promise((r) => setTimeout(r, 100)); } return false; })()`;
+/** Waits (up to 5 s) for an element matching the selector to hold `text`, then true; false if it never does. */
+const waitText = (sel, text) => `(async () => { for (let i = 0; i < 50; i++) { if ([...document.querySelectorAll(${JSON.stringify(sel)})].some((e) => e.textContent.includes(${JSON.stringify(text)}))) return true; await new Promise((r) => setTimeout(r, 100)); } return false; })()`;
+/** True when the Market table row named `name` (or the header row for null) shows exactly `cells` in columns 2.. (run 20261125-market U7 r2). */
+const stockRow = (name, cells) => `(() => { const row = [...document.querySelectorAll('.market-table--stock .market-row')].find((r) => ${name === null ? "r.classList.contains('market-row--head')" : `r.querySelector('.market-name')?.textContent.trim() === ${JSON.stringify(name)}`}); return !!row && ${JSON.stringify(cells)}.every((want, i) => row.children[i + 1]?.textContent.trim() === want); })()`;
+/** True when the stat tile labelled `label` shows exactly `value`. */
+const statIs = (label, value) => `[...document.querySelectorAll('.stat')].some((s) => s.querySelector('.stat-label')?.textContent.trim() === ${JSON.stringify(label)} && s.querySelector('.stat-value')?.textContent.trim() === ${JSON.stringify(value)})`;
 /** Clicks the BUY (or cart) button of the package card whose name is exactly `name`. */
 const buyPackage = (name) => `(() => { const c = [...document.querySelectorAll('.pkg-card')].find((e) => e.querySelector('.pkg-name')?.textContent.trim() === ${JSON.stringify(name)}); if (!c) return false; c.scrollIntoView(); const b = c.querySelector('.pkg-buy, .pkg-cart-btn'); if (!b) return false; b.click(); return true; })()`;
 
@@ -219,14 +225,18 @@ export const STATES = [
   { id: 'store-crate-open', path: '/store/', ready: '.pkg-card', setup: [clickText('.pkg-card', 'Chroma Key'), waitFor('.store-item--button'), click('.store-item--button'), waitFor('.store-item.is-open')] },
   { id: 'store-rank', path: '/store/', ready: '.pkg-card', setup: [clickText('.pkg-card', 'MVP+'), waitFor('.pkg-modal')] },
   { id: 'store-table', path: '/store/', ready: '.pkg-card', setup: [clickText('.pkg-card', 'Sell Chest'), waitFor('.pkg-modal')] },
-  { id: 'auctions', path: '/auctions/', ready: '.market-row' },
+  // Run 20261125-market U7: /auctions/ opens on the MARKET tab, so the item table is asked for by name.
+  { id: 'auctions', path: '/auctions/?tab=items', ready: '.market-row' },
+  // Run 20261125-market U7: the MARKET tab from the stockroom.json fixture, one of its items, and its two empty
+  // states (the document with no items, and no document at all: it is absent until the plugin ships).
+  // Round 2 (reviewer F3): the fixture's values in their own columns and tiles (Wheat: price 5.1, sellPrice 4.85,
+  // change24h -0.01, change7d 0.03; Diamond: price 1502.28, sellPrice 1427.17, floor 900), so swapped columns or a raw fraction fail.
+  { id: 'auctions-market', path: '/auctions/', ready: '.market-table--stock .market-row', setup: [stockRow(null, ['Buy', 'Sell', '24h chg', '7d chg']), stockRow('Wheat', ['$5.10', '$4.85', '-1%', '+3%']), stockRow('Bone', ['$5.26', '$5.00', '-', '-'])] },
+  { id: 'auctions-market-item', path: '/auctions/?market=minecraft:diamond', ready: '.chart-card', setup: [statIs('Buy price', '$1,502'), statIs('Sell price', '$1,427'), statIs('Lowest sell price', '$900'), statIs('7d change', '+14%')] },
+  { id: 'auctions-market-empty', path: '/auctions/', ready: '.market-status', patch: { 'stockroom.json': { itemCount: 0, items: [] } }, setup: [waitText('.market-status', 'No Market trades yet')] },
+  { id: 'auctions-market-missing', path: '/auctions/', ready: '.market-status', missing: ['stockroom.json'], setup: [waitText('.market-status', 'No Market trades yet')] },
   { id: 'auctions-listings', path: '/auctions/?tab=listings', ready: '.listing-card' },
   { id: 'auctions-listing-open', path: '/auctions/?tab=listings', ready: '.listing-card--compact', widths: [400], setup: [click('.listing-card--compact .listing-head'), waitFor('.listing-card.open')] },
-  { id: 'auctions-markets', path: '/auctions/?tab=markets', ready: '.pool-card' },
-  { id: 'auctions-pool', path: '/auctions/?tab=markets&pool=elytra', ready: '.chart-card' },
-  { id: 'auctions-futures', path: '/auctions/?tab=futures', ready: '.futures-markets' },
-  // The desk not open yet: the intro panel instead of the open book.
-  { id: 'auctions-futures-soon', path: '/auctions/?tab=futures', ready: '.futures-intro', patch: { 'futures.json': { live: false } } },
   { id: 'auctions-item', path: '/auctions/?item=minecraft:totem_of_undying', ready: '.stat-row' },
   { id: 'privacy', path: '/privacy/', ready: 'main' },
   // Round 3 (reviewer F5): states no earlier round reached. Each must render
@@ -308,14 +318,10 @@ export const CARDS = [
   { sel: '.store-kit', kind: 'inset', states: ['store-rank'], note: 'kit panels in the rank modal' },
   { sel: '.store-table-wrap', kind: 'inset', states: ['store-table'], note: 'table panel in the package modal' },
   // /auctions/
-  { sel: '.market-table', kind: 'card', states: ['auctions'], note: 'the item table' },
-  { sel: '.stat-row', kind: 'card', states: ['auctions-item', 'auctions-pool', 'auctions-markets', 'auctions-futures'], note: 'stat tile rows' },
-  { sel: '.chart-card', kind: 'card', states: ['auctions-item', 'auctions-pool', 'auctions-futures'], note: 'chart panels' },
-  { sel: '.mini-table', kind: 'card', states: ['auctions-item', 'auctions-pool', 'auctions-futures'], note: 'small tables (listings, sales, positions, markets)' },
-  { sel: '.explainer', kind: 'card', states: ['auctions-markets'], note: 'the "how the markets work" panel' },
-  { sel: '.futures-intro', kind: 'card', states: ['auctions-futures-soon'], note: 'futures desk intro (desk not open)' },
-  { sel: '.pool-card.selected', kind: 'card', fill: 'selected', states: ['auctions-pool'], note: 'the selected pool card' },
-  { sel: '.pool-card', kind: 'card', hover: true, focus: ':scope', states: ['auctions-markets'], note: 'pool cards (<button>)' },
+  { sel: '.market-table', kind: 'card', states: ['auctions', 'auctions-market'], note: 'the item table and the Market table' },
+  { sel: '.stat-row', kind: 'card', states: ['auctions-item', 'auctions-market-item'], note: 'stat tile rows' },
+  { sel: '.chart-card', kind: 'card', states: ['auctions-item', 'auctions-market-item'], note: 'chart panels' },
+  { sel: '.mini-table', kind: 'card', states: ['auctions-item'], note: 'small tables (listings, sales)' },
   { sel: '.listing-card.open', kind: 'card', fill: 'selected', states: ['auctions-listing-open'], note: 'an expanded listing card (phone)' },
   { sel: '.listing-card', kind: 'card', hover: true, focus: '.listing-head', states: ['auctions-listings'], note: 'listing cards (focus lands on the head button)' },
   // anything else carrying the shared card class. Modal frames carry .card too
@@ -334,13 +340,13 @@ export const DEAD_CARD_CLASSES = ['feature-card', 'event-card'];
 /**
  * ALLOW: elements the completeness heuristic flags that are not cards. Matched
  * with Element.matches after CARDS (so a card that is also a <button>, like
- * .pool-card, is still checked as a card). Besides these, text painted with
+ * .listing-card, is still checked as a card). Besides these, text painted with
  * background-clip: text (gradient headline words) is never a box and is
  * skipped by the heuristic itself.
  */
 export const ALLOW = [
   // Round 3 (reviewer F5): controls are named by the site's button classes, not by the <button> tag, so a
-  // card built as a <button> (.pool-card, a reward tile, or a new one) is still judged.
+  // card built as a <button> (a reward tile, or a new one) is still judged.
   {
     sel: [
       '.btn', '[data-arcade]', // arcade buttons (owner kept them): store tabs, BUY, copy IP, spin, checkout
@@ -359,7 +365,7 @@ export const ALLOW = [
   { sel: '.cart-keys-bar, .cart-keys-bar *', note: 'the free-key progress bar and its fill (a meter, not a box)' },
   // Round 4 ruling (Q1): the free-key progress panel keeps its amber wash and border (information on the revenue path).
   { sel: '.cart-keys', note: "promo callout, owner's store (the free Chroma Key progress panel in the cart drawer); guarded unchanged" },
-  { sel: '.beta-tag, .tier-chip, .pvp-ed, .pvp-tier, .status-badge, .store-rarity-count, .store-promo-tag, .store-cmd, .store-kit-command, .rank-step, .rank-tag, .market-tag, .futures-badge, .pkg-freekey-chip, .cart-fab-badge, .deal-badge', note: 'badges and chips (owner: chips, not cards)' },
+  { sel: '.beta-tag, .tier-chip, .pvp-ed, .pvp-tier, .status-badge, .store-rarity-count, .store-promo-tag, .store-cmd, .store-kit-command, .rank-step, .rank-tag, .market-tag, .pkg-freekey-chip, .cart-fab-badge, .deal-badge', note: 'badges and chips (owner: chips, not cards)' },
   { sel: '.pvp-rung', note: 'tier rungs (owner kept)' },
   { sel: 'tr[data-top]', note: 'top-3 leaderboard row tints (owner kept)' },
   { sel: '.claim-band', note: 'the claim band wash and rules (owner kept)' },
@@ -445,6 +451,7 @@ function route(url, origin, state = {}) {
     return json({}, 404);
   }
   const marketFile = (p) => {
+    if (state.missing?.includes(p)) return json({ error: 'not found' }, 404);
     const r = fileOr404(join(CS_FIX, 'market', ...p.split('/')));
     const patch = state.patch?.[p];
     return patch && r.status === 200 ? json({ ...JSON.parse(r.body), ...patch }) : r;
@@ -1074,12 +1081,12 @@ async function hoverProblems(page, width) {
  * CSS.forcePseudoState); the focus target focused after a real Tab key press
  * (keyboard modality; the target is the focus of the first other CARDS entry
  * with a focus that the element also matches: .faq-item -> .faq-question,
- * .pool-card -> itself, .store-item.store-item--button -> itself,
+ * .store-item.store-item--button -> itself,
  * .listing-card -> .listing-head) and it must match :focus-visible; then focus
  * and :hover together. A selected card with no focus entry is read hovered only.
  * Returns { key, detail } items and the number of cards read.
  */
-export const SELECTED_HOLD_STATES = ['faq-open', 'auctions-pool', 'store-crate-open', 'auctions-listing-open'];
+export const SELECTED_HOLD_STATES = ['faq-open', 'store-crate-open', 'auctions-listing-open'];
 const HOLD_READ_FN = `function (spec, mode) {
   const L = window.__cards;
   const T = L.resolved(spec);
@@ -1543,15 +1550,16 @@ async function selfTest(dist) {
       }
     }
     {
-      const page = await openState(b, origin, st('auctions-pool'), 1280);
+      // Run 20261125-market U7: this self test ran on the selected pool card until the pools tab was removed.
+      const page = await openState(b, origin, st('faq-open'), 1280);
       try {
-        await page.ev(addStyle(':root{--surface:#1c1e24!important;--surface-hover:#272a32!important;--surface-selected:#3a3e49!important}.pool-card.selected{background:var(--surface-selected)!important}'));
+        await page.ev(addStyle(':root{--surface:#1c1e24!important;--surface-hover:#272a32!important;--surface-selected:#3a3e49!important}.faq-item[data-open]{background:var(--surface-selected)!important}'));
         let r = await page.ev(INSPECT(cfgFor(1280)));
-        check('self pool: a compliant selected card passes perceptible', [r.selected.some((x) => x.sel === '.pool-card.selected') ? null : 'selected card not measured', ...items(selectedPercept(r), '.pool-card.selected')]);
+        check('self selected: a compliant selected card passes perceptible', [r.selected.some((x) => x.sel === '.faq-item[data-open]') ? null : 'selected card not measured', ...items(selectedPercept(r), '.faq-item[data-open]')]);
         await page.ev(addStyle(':root{--surface-selected:#272a32!important}'));
         r = await page.ev(INSPECT(cfgFor(1280)));
-        const same = items(selectedPercept(r), '.pool-card.selected');
-        check('self pool: selected equal to hover fails perceptible (vs --surface-hover)', same.some((x) => x.includes('vs --surface-hover 1:1')) && !r.cards.some((c) => c.sel === '.pool-card.selected') ? [] : [`percept: ${same.join(' | ') || 'none'}; cards: ${JSON.stringify(r.cards.filter((c) => c.sel === '.pool-card.selected'))}`]);
+        const same = items(selectedPercept(r), '.faq-item[data-open]');
+        check('self selected: selected equal to hover fails perceptible (vs --surface-hover)', same.some((x) => x.includes('vs --surface-hover 1:1')) && !r.cards.some((c) => c.sel === '.faq-item[data-open]') ? [] : [`percept: ${same.join(' | ') || 'none'}; cards: ${JSON.stringify(r.cards.filter((c) => c.sel === '.faq-item[data-open]'))}`]);
       } finally {
         await page.close();
       }
@@ -1560,7 +1568,6 @@ async function selfTest(dist) {
     // then a hover / focus rule placed AFTER the selected rule at equal specificity, the wrong order L2 describes.
     const holdItems = async (page, key) => (await selectedHoldProblems(page)).items.filter((x) => x.key.startsWith(key)).map((x) => x.detail);
     for (const [stateId, sel, compliant, hoverAfter, focusAfter] of [
-      ['auctions-pool', '.pool-card.selected', '.pool-card.selected,.pool-card.selected:hover,.pool-card.selected:focus-visible{background-color:#3a3e49!important}', '.pool-card:hover{background-color:#272a32}', '.pool-card:focus-visible{background-color:#272a32}'],
       ['faq-open', '.faq-item[data-open]', '.faq-item[data-open]{background-color:#3a3e49!important}', '.faq-item:hover{background-color:#272a32}', '.faq-item[data-open]:has(.faq-question:focus-visible){background-color:#272a32}'],
       ['store-crate-open', '.store-item.is-open', '.store-item.is-open{background-color:#3a3e49!important}', '.store-item.store-item--button:hover{background-color:#272a32}', '.store-item.store-item--button:focus-visible{background-color:#272a32}'],
     ]) {

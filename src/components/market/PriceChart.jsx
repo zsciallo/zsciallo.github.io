@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { count, fullDate, money, shortDate } from '../../lib/market';
+import { count, exactMoney, fullDate, money, shortDate } from '../../lib/market';
 import { axisMoney, extent, linePath, nearest, PAD, padded, scale, SERIES, ticks, useMeasure } from './chart';
 
 const PLOT_HEIGHT = 210;
@@ -19,8 +19,11 @@ export const RANGES = [
  * same units. Quantity is a different measure, so it gets its own panel rather
  * than a second scale on this one - the two panels share the x-axis, which is
  * what makes them readable together.
+ *
+ * `market` is the Market's one-price-per-hour series (StockroomPanel): no
+ * floor, no spread, and units bought and sold instead of sales.
  */
-export function PriceChart({ history, range, onRange }) {
+export function PriceChart({ history, range, onRange, market = false }) {
   const [ref, width] = useMeasure();
   const [hover, setHover] = useState(null);
 
@@ -89,9 +92,15 @@ export function PriceChart({ history, range, onRange }) {
       <ChartHead range={range} onRange={onRange} />
 
       <div class="chart-legend">
-        <span class="legend-key"><i style={`background:${SERIES.price}`} />Median sale price</span>
-        <span class="legend-key"><i style={`background:${SERIES.floor}`} />Listing floor</span>
-        <span class="legend-key legend-key--wash"><i style={`background:${SERIES.price}`} />Low–high range</span>
+        {market ? (
+          <span class="legend-key"><i style={`background:${SERIES.price}`} />Market price</span>
+        ) : (
+          <>
+            <span class="legend-key"><i style={`background:${SERIES.price}`} />Median sale price</span>
+            <span class="legend-key"><i style={`background:${SERIES.floor}`} />Listing floor</span>
+            <span class="legend-key legend-key--wash"><i style={`background:${SERIES.price}`} />Low–high range</span>
+          </>
+        )}
       </div>
 
       <div class="chart-body" ref={ref}>
@@ -157,15 +166,23 @@ export function PriceChart({ history, range, onRange }) {
         {active && (
           <div class="chart-tip" style={`left:${Math.min(Math.max(x(active.t), 90), Math.max(width - 90, 90))}px`}>
             <p class="chart-tip-time">{fullDate(active.t)}</p>
-            <dl>
-              <div><dt><i style={`background:${SERIES.price}`} />Median</dt><dd>{money(active.med, { compact: false })}</dd></div>
-              <div><dt>Low–high</dt><dd>{money(active.lo)} – {money(active.hi)}</dd></div>
-              <div><dt>VWAP</dt><dd>{money(active.vwap, { compact: false })}</dd></div>
-              <div><dt>Sales</dt><dd>{active.n} · {count(active.qty)} units</dd></div>
-              {activeFloor && (
-                <div><dt><i style={`background:${SERIES.floor}`} />Floor</dt><dd>{money(activeFloor.floor, { compact: false })}</dd></div>
-              )}
-            </dl>
+            {market ? (
+              <dl>
+                <div><dt><i style={`background:${SERIES.price}`} />Price</dt><dd>{exactMoney(active.med)}</dd></div>
+                <div><dt>Bought</dt><dd>{count(active.buyUnits)}</dd></div>
+                <div><dt>Sold</dt><dd>{count(active.sellUnits)}</dd></div>
+              </dl>
+            ) : (
+              <dl>
+                <div><dt><i style={`background:${SERIES.price}`} />Median</dt><dd>{money(active.med, { compact: false })}</dd></div>
+                <div><dt>Low–high</dt><dd>{money(active.lo)} – {money(active.hi)}</dd></div>
+                <div><dt>VWAP</dt><dd>{money(active.vwap, { compact: false })}</dd></div>
+                <div><dt>Sales</dt><dd>{active.n} · {count(active.qty)} units</dd></div>
+                {activeFloor && (
+                  <div><dt><i style={`background:${SERIES.floor}`} />Floor</dt><dd>{money(activeFloor.floor, { compact: false })}</dd></div>
+                )}
+              </dl>
+            )}
           </div>
         )}
       </div>

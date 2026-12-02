@@ -1,5 +1,5 @@
 {
-  "capturedFrom": "orch/20261122-wiki U1 (WIKI in nav and footer)",
+  "capturedFrom": "orch/20261122-wiki U1 (WIKI in nav and footer); run 20261125-market U7 (/auctions/ retaken)",
   "note": "Titles always frozen; a description is frozen unless \"released\" says why it may change.",
   "pages": {
     "/": {
@@ -30,7 +30,7 @@
     },
     "/auctions/": {
       "title": "Auction House | Chromabit SMP",
-      "description": "Live auction house market data for Chromabit Economy SMP. Price history, current floors, trade volume and active listings for every item traded on the server.",
+      "description": "Live Market and auction house data for Chromabit Economy SMP. Buy and sell prices, price history, trade volume and active listings for every item traded.",
       "descriptionFrozen": true
     },
     "/privacy/": {
