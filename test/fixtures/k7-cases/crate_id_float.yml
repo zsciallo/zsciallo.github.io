@@ -1,0 +1,16 @@
+currencies:
+  k1: {provider: key, name: Key One}
+rarities: [COMMON]
+crates:
+  1.0:
+    name: Crate One
+    currency: k1
+    price: 1
+    pool:
+    - id: r1
+      name: 'Prize'
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      grants: ['item:{count:3,id:"minecraft:stone"}']
+blocks: [{world: spawn, x: 0, y: 0, z: 0, crate: 1.0}]

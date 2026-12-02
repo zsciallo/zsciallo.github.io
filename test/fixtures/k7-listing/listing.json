@@ -1,0 +1,273 @@
+{
+  "crates": [
+    {
+      "block": true,
+      "currency": {
+        "id": "chroma_key",
+        "key": true,
+        "name": "Chroma Key"
+      },
+      "id": "chroma_crate",
+      "name": "Chroma Crate",
+      "rewards": [
+        {
+          "display": {
+            "count": 1,
+            "custom_name": true,
+            "enchantments": {
+              "minecraft:mending": 1,
+              "minecraft:sharpness": 7
+            },
+            "glint": true,
+            "hidden": [],
+            "id": "minecraft:diamond_sword",
+            "item_model": null,
+            "lore": [
+              "Shown, never granted."
+            ],
+            "model_data": null,
+            "name": "Glint Blade",
+            "obfuscated": false,
+            "spawner_mobs": null,
+            "stored_enchantments": {},
+            "tooltip_hidden": false,
+            "trim": null
+          },
+          "grants": [
+            {
+              "kind": "command"
+            }
+          ],
+          "id": "shown",
+          "name": "Glint Blade",
+          "obfuscated": false
+        },
+        {
+          "display": {
+            "count": 1,
+            "custom_name": true,
+            "enchantments": {
+              "minecraft:unbreaking": 3
+            },
+            "glint": false,
+            "hidden": [],
+            "id": "minecraft:chest",
+            "item_model": null,
+            "lore": [
+              "display lore, not shown"
+            ],
+            "model_data": null,
+            "name": "Ignored Name",
+            "obfuscated": false,
+            "spawner_mobs": null,
+            "stored_enchantments": {},
+            "tooltip_hidden": false,
+            "trim": null
+          },
+          "grants": [
+            {
+              "kind": "command"
+            }
+          ],
+          "id": "named",
+          "name": "Prism Cache",
+          "obfuscated": false
+        },
+        {
+          "display": null,
+          "grants": [
+            {
+              "count": 1,
+              "custom_name": true,
+              "enchantments": {
+                "minecraft:looting": 3,
+                "minecraft:sharpness": 5
+              },
+              "glint": true,
+              "hidden": [],
+              "id": "minecraft:netherite_sword",
+              "item_model": null,
+              "kind": "item",
+              "lore": [],
+              "model_data": null,
+              "name": "Blade of Ruin",
+              "obfuscated": false,
+              "spawner_mobs": null,
+              "stored_enchantments": {},
+              "tooltip_hidden": false,
+              "trim": null
+            }
+          ],
+          "id": "blade",
+          "name": "Corrupted Blade",
+          "obfuscated": false
+        },
+        {
+          "display": null,
+          "grants": [
+            {
+              "count": 5,
+              "custom_name": false,
+              "enchantments": {},
+              "glint": false,
+              "hidden": [],
+              "id": "minecraft:iron_ingot",
+              "item_model": null,
+              "kind": "item",
+              "lore": [],
+              "model_data": null,
+              "name": "Iron Ingot",
+              "obfuscated": false,
+              "spawner_mobs": null,
+              "stored_enchantments": {},
+              "tooltip_hidden": false,
+              "trim": null
+            }
+          ],
+          "id": "iron",
+          "name": "Iron Ingot",
+          "obfuscated": false
+        },
+        {
+          "display": null,
+          "grants": [
+            {
+              "count": 2,
+              "custom_name": false,
+              "enchantments": {},
+              "glint": false,
+              "hidden": [],
+              "id": "minecraft:spawner",
+              "item_model": null,
+              "kind": "item",
+              "lore": [],
+              "model_data": null,
+              "name": "Monster Spawner",
+              "obfuscated": false,
+              "spawner_mobs": [
+                "minecraft:zombie"
+              ],
+              "stored_enchantments": {},
+              "tooltip_hidden": false,
+              "trim": null
+            }
+          ],
+          "id": "egg",
+          "name": "Mob Spawner",
+          "obfuscated": false
+        },
+        {
+          "display": null,
+          "grants": [
+            {
+              "kind": "pick",
+              "options": [
+                [
+                  {
+                    "count": 1,
+                    "custom_name": false,
+                    "enchantments": {},
+                    "glint": false,
+                    "hidden": [],
+                    "id": "minecraft:netherite_chestplate",
+                    "item_model": null,
+                    "kind": "item",
+                    "lore": [],
+                    "model_data": null,
+                    "name": "Netherite Chestplate",
+                    "obfuscated": false,
+                    "spawner_mobs": null,
+                    "stored_enchantments": {},
+                    "tooltip_hidden": false,
+                    "trim": {
+                      "material": "minecraft:gold",
+                      "pattern": "minecraft:wild"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "kind": "command"
+                  }
+                ]
+              ]
+            }
+          ],
+          "id": "armour",
+          "name": "Gear Pick",
+          "obfuscated": false
+        }
+      ]
+    },
+    {
+      "block": true,
+      "currency": {
+        "id": "vote_key",
+        "key": true,
+        "name": "Vote Key"
+      },
+      "id": "vote_crate",
+      "name": "Vote Crate",
+      "rewards": [
+        {
+          "display": {
+            "count": 1,
+            "custom_name": false,
+            "enchantments": {},
+            "glint": false,
+            "hidden": [],
+            "id": "minecraft:player_head",
+            "item_model": null,
+            "lore": [],
+            "model_data": null,
+            "name": "Lucky Head",
+            "obfuscated": false,
+            "spawner_mobs": null,
+            "stored_enchantments": {},
+            "tooltip_hidden": false,
+            "trim": null
+          },
+          "grants": [
+            {
+              "kind": "command"
+            }
+          ],
+          "id": "head",
+          "name": "Lucky Head",
+          "obfuscated": false
+        },
+        {
+          "display": null,
+          "grants": [
+            {
+              "count": 1,
+              "custom_name": true,
+              "enchantments": {
+                "minecraft:protection": 4
+              },
+              "glint": true,
+              "hidden": [],
+              "id": "minecraft:iron_helmet",
+              "item_model": null,
+              "kind": "item",
+              "lore": [],
+              "model_data": null,
+              "name": "Voter Helm",
+              "obfuscated": false,
+              "spawner_mobs": null,
+              "stored_enchantments": {},
+              "tooltip_hidden": false,
+              "trim": null
+            }
+          ],
+          "id": "helm",
+          "name": "Voter Helm",
+          "obfuscated": false
+        }
+      ]
+    }
+  ],
+  "crates_sha256": "89d01f6b96b598e37c73881f38d3f9f31c7f871edf3ac0b9c69cf223d91b55c4",
+  "minecraft": "26.2",
+  "schema": 1
+}

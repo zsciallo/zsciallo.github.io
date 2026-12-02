@@ -8,9 +8,13 @@ proc chances included (owner ruling 2026-11-22), and are exempt from that one de
 """
 import argparse
 import fnmatch
+import hashlib
 import json
+import math
 import pathlib
+import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -288,7 +292,7 @@ def build_smp_kits(kits, keys):
 
 
 SNBT_TEXT = re.compile(r"""text:(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')""")
-TRIM = re.compile(r"^Trim (\w+)$|^(\w+) Armor Trim Smithing Template$")
+TRIM = re.compile(r"^Trim (\w+)$|^(\w+) Armor Trim(?: Smithing Template)?$")  # the listing's game name has no "Smithing Template"
 
 
 def snbt_custom_name(value):
@@ -315,9 +319,10 @@ def reward_name(r, where):
     # The stack size lives on the given item, not in the preview name; a name that already counts is left alone.
     items = list(((r.get("items") or {}).get("item_list") or {}).values())
     count = re.search(r"\bcount:(\d+)", str(((items[0] or {}).get("Data") or {}).get("Value", ""))) if len(items) == 1 else None
-    if count and int(count.group(1)) > 1 and not re.search(r"\bx\d+$|^\d+x\b|^[\d,]+ ", text):
-        text += f" x{count.group(1)}"
-    return text
+    n = r.get("count", int(count.group(1)) if count else 0)  # ec_from_loot sets the parsed top-level count
+    if n > 1 and not re.search(r"\bx\d+$|^\d+x\b|^[\d,]+ ", text):
+        text += f" x{n}"
+    return text[:r.get("max_len")]  # bounded on the crates.yml path only (ec_from_loot sets max_len)
 
 
 def build_smp_crates(crates, rewards, keys):
@@ -348,6 +353,388 @@ def build_smp_crates(crates, rewards, keys):
         kicon = next(filter(None, (key_icon(keys[k]) for k in c["key_requirements"]["keys"])), None)
         rows.append(Row([title, ", ".join(key_names), ", ".join(dict.fromkeys(names))], kicon))
     return sorted(rows)
+
+
+LOOT = "plugins/ChromaticLoot/crates.yml"
+LISTING = "plugins/ChromaticLoot/listing.json"  # ChromaticLoot's export of crates.yml: every item fact, never a weight
+MAX_TEXT = 256  # characters per name on the new path
+
+
+class Unread:
+    """A plain YAML scalar SnakeYAML reads as a number or date in a form other than plain decimal: neither text nor a
+    count anywhere the wiki reads one, so it is refused there."""
+    def __init__(self, text):
+        self.text = text
+
+    def __repr__(self):
+        return self.text
+
+    def __eq__(self, other):
+        return isinstance(other, Unread) and other.text == self.text
+
+    def __hash__(self):
+        return hash(self.text)
+
+
+SNAKE_NUMBER = (r"[-+]?0b_*[01][01_]*|[-+]?0_*[0-7][0-7_]*|[-+]?(?:0|[1-9][0-9_]*)|[-+]?0x_*[0-9a-fA-F][0-9a-fA-F_]*"
+                r"|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9])+|[-+]?[0-9][0-9_]*\.[0-9_]*(?:[eE][-+]?[0-9]+)?|[-+]?[0-9][0-9_]*[eE][-+]?[0-9]+"
+                r"|[-+]?\.[0-9_]+(?:[eE][-+]?[0-9]+)?|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\.[0-9_]*|[-+]?\.(?:inf|Inf|INF)"
+                r"|\.(?:nan|NaN|NAN)|[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}(?:[Tt]|[ \t]+)[0-9]{1,2}:[0-9]{2}"
+                r":[0-9]{2}(?:\.[0-9]*)?(?:[ \t]*(?:Z|[-+][0-9]{1,2}(?::[0-9]{2})?))?")
+
+
+class LootLoader(getattr(yaml, "CSafeLoader", yaml.SafeLoader)):
+    """crates.yml with plain scalars typed as SnakeYAML (the game's reader) types them."""
+    yaml_implicit_resolvers = {}
+
+
+def loot_keys(node, path, seen=None):
+    """Map keys are ids too: a key the game reads as anything but text (a number, boolean, null or date), or the same
+    text twice in one mapping (SnakeYAML would keep the last), is refused naming where it sits."""
+    seen = set() if seen is None else seen
+    if id(node) in seen:  # an alias already walked
+        return
+    seen.add(id(node))
+    if isinstance(node, yaml.MappingNode):
+        here, keys = " / ".join(path) or "top level", set()
+        for k, v in node.value:
+            if k.tag != "tag:yaml.org,2002:merge":
+                if not isinstance(k, yaml.ScalarNode) or k.tag != "tag:yaml.org,2002:str":
+                    raise ShapeError(f"crates.yml: {here}: the key {getattr(k, 'value', k)} is not text to the game "
+                                     "(a number, boolean, null or date)")
+                if k.value in keys:
+                    raise ShapeError(f"crates.yml: {here}: the key {k.value} is written twice")
+                keys.add(k.value)
+            loot_keys(v, path + [str(k.value)], seen)
+    elif isinstance(node, yaml.SequenceNode):
+        for v in node.value:
+            eid = [x.value for k, x in v.value if k.value == "id"] if isinstance(v, yaml.MappingNode) else []
+            loot_keys(v, path + [f"entry {eid[0]}"] if eid else path, seen)
+
+
+for _tag, _pattern in (("null", "~|null|Null|NULL|"), ("bool", "yes|Yes|YES|no|No|NO|true|True|TRUE|false|False|FALSE|on|On|ON|off|Off|OFF"),
+                       ("int", SNAKE_NUMBER), ("merge", "<<")):
+    LootLoader.add_implicit_resolver(f"tag:yaml.org,2002:{_tag}", re.compile(rf"^(?:{_pattern})\Z"), None)
+LootLoader.add_constructor("tag:yaml.org,2002:int", lambda loader, node: int(v) if re.fullmatch(
+    r"-?(?:0|[1-9][0-9]*)", v := loader.construct_scalar(node)) else Unread(v))
+
+
+# Shown text: the characters and MiniMessage tag forms the real crates.yml uses, under which clean() is the text the
+# game renders. A configured name or lore line may hold those tags; literal component text may hold none.
+HEX = "#[0-9A-Fa-f]{6}"
+TEXT_TAGS = re.compile(rf"<(?:/?(?:{HEX}|b|bold|i|gray|white)|gradient:{HEX}:{HEX}|/gradient)>")
+TEXT_CHARS = re.compile("[ A-Za-z0-9$%'()*+,\\-./:?’“”•◈✦ɢɪɴʀʙʜʟᴀᴄᴅᴇᴋᴍᴏᴘᴛᴜᴠᴡᴢꜱ]*")
+
+
+def grammar(text, where, what, tags):
+    bare = TEXT_TAGS.sub("", text) if tags else text
+    if what.endswith("name") and not clean(text):
+        raise ShapeError(f"{where}: the {what} is blank")
+    if not TEXT_CHARS.fullmatch(bare):
+        raise ShapeError(f"{where}: the {what} has a character or tag the wiki does not read")
+    opened = []  # a closer must close the innermost open tag of its form (the game shows any other closer as text)
+    for t in TEXT_TAGS.findall(text) if tags else []:
+        if t[1] != "/":
+            opened.append(t[1:-1].split(":")[0])
+        elif (opened.pop() if opened else None) != t[2:-1]:
+            raise ShapeError(f"{where}: the {what} has a closing tag {t} that closes no open tag")
+    if re.search(r"%[a-z_-]+%", bare, re.I):
+        raise ShapeError(f"{where}: the {what} has a %placeholder% the wiki does not fill")
+    # small caps fold to a capitalised word; mixed with plain letters or a hyphen the fold would change the name
+    if what.endswith("name") and bare.translate(SMALL_CAPS) != bare and re.search("[A-Za-z-]", bare):
+        raise ShapeError(f"{where}: the {what} mixes small caps with plain letters or a hyphen")
+
+
+COUNTED = re.compile(r"\bx\d+$|^\d+x\b|^[\d,]+ ")  # a name that already says how many
+
+
+CURRENCY_ICON = re.compile(r"(minecraft:)?[a-z0-9_]+")
+ID = re.compile(r"[a-z0-9][a-z0-9_]*")  # the real file has 200_claim_blocks; a SnakeYAML number is never text here
+
+
+def whole(v):
+    """limit.global, openings, weights: a whole number the game holds as an int, at least 1."""
+    return type(v) is int and 1 <= v <= 2147483647
+
+
+def list_of(ok):
+    return lambda v: isinstance(v, list) and all(map(ok, v))
+
+
+def is_text(v):
+    return isinstance(v, str)
+
+
+def is_id(v):
+    return isinstance(v, str) and bool(ID.fullmatch(v))
+
+
+def is_icon(v):
+    return isinstance(v, str) and bool(CURRENCY_ICON.fullmatch(v))
+
+
+def is_map(v):
+    return isinstance(v, dict)
+
+
+# The keys each level of crates.yml may carry and the type of each; True marks a required key. Any other key is a
+# ShapeError (K7 Amendment 6 point 1). The store reads the same table.
+LOOT_SHAPES = {
+    "file": {"currencies": (is_map, True), "rarities": (list_of(is_text), False), "crates": (is_map, True),
+             "blocks": (list_of(is_map), False)},
+    "currency": {"provider": (is_text, True), "name": (is_text, True), "icon": (is_icon, False)},
+    "crate": {"name": (is_text, True), "currency": (is_id, True), "price": (lambda v: type(v) is int and v == 1, True),
+              "open_event": (lambda v: type(v) is bool, False), "pool": (lambda v: list_of(is_map)(v) and len(v) > 0, True), "milestones": (is_map, False),
+              "open_many": (lambda v: list_of(whole)(v) and len(v) > 0, False),
+              "retired": (lambda v: type(v) is bool, False)},  # read, no output change (9j)
+    "entry": {"id": (is_id, True), "name": (is_text, False), "icon": (is_icon, True), "rarity": (is_text, True),
+              "weight": (whole, True), "broadcast": (lambda v: type(v) is bool, False), "grants": (list_of(is_text), False),
+              "pick": (list_of(is_map), False), "limit": (is_map, False), "display": (is_text, False),
+              "lore": (list_of(is_text), False)},
+    "limit": {"global": (whole, False)},
+    "milestones": {"repeatable": (lambda v: type(v) is bool, False), "steps": (list_of(is_map), False)},
+    "step": {"openings": (whole, True), "reward": (is_id, True)},
+    "pick": {"weight": (whole, True), "grants": (list_of(is_text), True)},
+    "block": {"world": (is_text, True), "x": (lambda v: type(v) is int, True), "y": (lambda v: type(v) is int, True),
+              "z": (lambda v: type(v) is int, True), "crate": (is_id, True)},
+}
+
+
+# K7 Amendments 9e / 9f: listing.json's one shape table, the exporter's field list (K6d), the store's LISTING_SHAPE. Each
+# record has exactly these keys, each value exactly this JSON type (bool is not int here); walked before any fact is read.
+# A path names the crate and reward ids (crates[<id>].rewards[<id>]), so every refusal says where.
+MC_ID = re.compile(r"minecraft:[a-z0-9_]+")  # the tools build names and icons from these ids (9h)
+HIDDEN_ID = re.compile(r"minecraft:[a-z0-9_/.]+")  # never a name, icon or path
+ITEM_MODEL = re.compile(r"[a-z0-9_]+:[a-z0-9_]+(/[a-z0-9_]+)*")
+
+
+def record(fields):
+    def ok(v, at):
+        if type(v) is not dict:
+            raise ShapeError(f"{at} is not an object")
+        for k in v:
+            if k not in fields:
+                raise ShapeError(f"{at}.{k} is not a field the exporter writes")
+        for k, test in fields.items():
+            if k not in v:
+                raise ShapeError(f"{at}.{k} is missing")
+            if not test(v[k], f"{at}.{k}"):
+                raise ShapeError(f"{at}.{k} is not of the type the exporter writes")
+        return True
+    return ok
+
+
+def each(test):
+    return lambda v, at: type(v) is list and all(
+        test(x, f"{at}[{x['id'] if type(x) is dict and type(x.get('id')) is str else i + 1}]") for i, x in enumerate(v))
+
+
+def or_none(test):
+    return lambda v, at: v is None or test(v, at)
+
+
+def by_kind(kinds):
+    """A grant record typed by its kind; any other kind has no fields to match."""
+    return lambda v, at: record(kinds[v["kind"]] if type(v) is dict and type(v.get("kind")) is str and v["kind"] in kinds
+                                else {"kind": lambda *_: False})(v, at)
+
+
+def is_type(t):
+    return lambda v, *_: type(v) is t
+
+
+def is_mc_id(v, *_):
+    return type(v) is str and bool(MC_ID.fullmatch(v))
+
+
+LISTING_ITEM = {
+    "count": lambda v, *_: whole(v) and v <= 99,  # the game's stack limit (9h)
+    "custom_name": is_type(bool), "glint": is_type(bool),
+    "hidden": each(lambda v, *_: type(v) is str and bool(HIDDEN_ID.fullmatch(v))),
+    "id": is_mc_id, "item_model": or_none(lambda v, *_: type(v) is str and bool(ITEM_MODEL.fullmatch(v))), "lore": each(is_type(str)), "name": is_type(str),
+    "enchantments": lambda v, *_: type(v) is dict and all(is_mc_id(k) and type(lv) is int and 1 <= lv <= 255 for k, lv in v.items()),
+    "model_data": lambda v, *_: v is None or (type(v) in (int, float) and math.isfinite(v)), "obfuscated": is_type(bool),
+    "spawner_mobs": or_none(each(is_mc_id)),
+    "stored_enchantments": lambda v, *_: v == {} and type(v) is dict,  # 9e.2: listing stored enchantments is a later change
+    "tooltip_hidden": is_type(bool), "trim": or_none(record({"material": is_mc_id, "pattern": is_mc_id})),
+}
+LISTING_GRANT = {"item": {**LISTING_ITEM, "kind": is_type(str)}, "command": {"kind": is_type(str)}}  # a pick never nests (9f)
+LISTING_SHAPE = record({
+    "crates": each(record({
+        "block": is_type(bool), "currency": record({"id": is_type(str), "key": is_type(bool), "name": is_type(str)}),
+        "id": is_type(str), "name": is_type(str),
+        "rewards": each(record({
+            "display": or_none(record(LISTING_ITEM)), "id": is_type(str), "name": is_type(str), "obfuscated": is_type(bool),
+            "grants": each(by_kind({**LISTING_GRANT, "pick": {"kind": is_type(str), "options": each(each(by_kind(LISTING_GRANT)))}})),
+        })),
+    })),
+    "crates_sha256": is_type(str), "minecraft": is_type(str), "schema": lambda v, *_: type(v) is int and v == 1,
+})
+
+
+def shape(v, level, where):
+    if not isinstance(v, dict):
+        raise ShapeError(f"{where} is not a mapping")
+    for k, x in v.items():
+        if k not in LOOT_SHAPES[level]:
+            raise ShapeError(f"{where}: {k} is not a key the wiki reads")
+        if not LOOT_SHAPES[level][k][0](x):
+            raise ShapeError(f"{where}: {k} {x!r} is not of the type the wiki reads")
+    for k, (_, required) in LOOT_SHAPES[level].items():
+        if required and k not in v:
+            raise ShapeError(f"{where}: {k} is missing")
+
+
+def id_text(k):
+    """A map key as the game's config section names it (Bukkit keys are text: yes -> true)."""
+    return str(k).lower() if isinstance(k, bool) else str(k)
+
+
+def loot_yaml(e, where):
+    """The crates.yml side of one pool entry: its YAML shape and text."""
+    at = f"{where}.pool.{id_text(e.get('id')) if isinstance(e, dict) else e}"
+    shape(e, "entry", at)
+    if "limit" in e:
+        shape(e["limit"], "limit", f"{at}.limit")
+    for i, p in enumerate(e.get("pick") or []):
+        shape(p, "pick", f"{at}.pick.{i + 1}")
+    grants = e.get("grants") or []
+    for g in grants + [g for p in e.get("pick") or [] for g in p["grants"]]:
+        if not g.startswith(("command:", "item:")):
+            raise ShapeError(f"{at}: grant {g!r} is neither command: nor item:")
+    if "name" in e:
+        grammar(e["name"], at, "name", True)
+    for line in e.get("lore") or []:
+        grammar(line, at, "lore line", True)
+
+
+def loot_entry(e, where, lr):
+    """One pool entry -> (id, the reward shape the builders read). Every item fact (name, count, gear) is the listing
+    record lr's (shape-checked), never read from SNBT (K7 Amendment 9)."""
+    eid = id_text(e.get("id"))
+    at = f"{where}.pool.{eid}"
+    grants = e.get("grants") or []
+    # Membership: the same reward, with the same grant kinds, as crates.yml says.
+    kinds = lambda gs: [["pick", [kinds(o) for o in g["options"]]] if g["kind"] == "pick" else g["kind"] for g in gs]  # noqa: E731
+    want = [g.split(":")[0] for g in grants]
+    if "pick" in e:
+        want.append(["pick", [[g.split(":")[0] for g in p["grants"]] for p in e["pick"]]])
+    if lr is None or lr["id"] != eid or kinds(lr["grants"]) != want:
+        raise ShapeError(f"{LISTING}: {at}: reward {eid} is not in the listing as crates.yml has it "
+                         f"(listing: {lr and lr['id']}); the rewards, their order or their grants differ")
+    if "item" in want and "command" in want:
+        raise ShapeError(f"{at}: mixes item: and command: grants; the wiki lists one kind")
+    display = lr["display"]
+    for x in [lr, display, *[o for g in lr["grants"] for o in (sum(g["options"], []) if g["kind"] == "pick" else [g])]]:
+        if x is None or x.get("kind") == "command":
+            continue
+        if not clean(x["name"]):
+            raise ShapeError(f"{at}: {LISTING} gives a blank name")
+        if x.get("obfuscated"):
+            raise ShapeError(f"{at}: {LISTING} marks obfuscated text, which the game shows scrambled")
+        # The game hides the tooltip, lore, or enchantments the item carries; the wiki would show them.
+        hidden = x.get("hidden") or []
+        if x.get("tooltip_hidden") or "minecraft:lore" in hidden or ("minecraft:enchantments" in hidden and x.get("enchantments")):
+            raise ShapeError(f"{at}: the item hides its tooltip, lore or enchantments; the wiki would show them")
+    grammar(lr["name"], at, "name", False)  # listing text is literal text: it may hold no markup
+    if display:
+        grammar(display["name"], at, "display name", False)
+        if not any("%" in clean(line) for line in display["lore"]):  # a lore quoting a rate is dropped whole, never shown
+            for line in display["lore"]:
+                grammar(line, at, "display lore line", False)
+    shown = clean(lr["name"])
+    items = [g for g in lr["grants"] if g["kind"] == "item"]
+    count = items[0]["count"] if len(items) == 1 else 0  # several items: no count (the old reader's rule)
+    if count > 1 and COUNTED.search(shown):
+        raise ShapeError(f"{at}: the name {shown} already counts, and the entry gives {count}")
+    if "%" in shown:  # the owner's no-rates rule, as the store's validate step (9e.4)
+        raise ShapeError(f"{at}: the name {shown} has a %; no rates on the wiki")
+    gear = None
+    if len(items) == 1 and items[0]["custom_name"] and items[0]["enchantments"]:  # named gear: the gear tables' row
+        grammar(items[0]["name"], at, "gear name", False)
+        if "%" in items[0]["name"]:
+            raise ShapeError(f"{at}: the gear name has a %; no rates on the wiki")
+        gear = (clean(items[0]["name"])[:MAX_TEXT], ", ".join(f"{name(k)} {roman(v)}" for k, v in items[0]["enchantments"].items()),
+                items[0]["id"].split(":")[-1])
+    return eid, {"preview": {"name": shown}, "max_len": MAX_TEXT, "count": count,
+                 "commands": {"bundles": {"0": {"commands": [g[8:] for g in grants if g.startswith("command:")]}}},
+                 "gear": gear}
+
+
+def ec_from_loot(loot, listing, sha=None):
+    """ChromaticLoot crates.yml with its listing.json as the ExcellentCrates 7 shapes the crate and gear builders read:
+    (crate files, rewards per crate, keys). From crates.yml only names, grants and blocks are read, never a weight; item
+    facts are the listing's. A pick entry's bundles are not read (it promises none). sha: the sha256 of the crates.yml
+    bytes the listing must name (None: not checked here)."""
+    shape(loot, "file", "crates.yml")
+    for i, b in enumerate(loot.get("blocks") or []):
+        shape(b, "block", f"crates.yml:blocks.{i + 1}")
+    keys, providers = {}, {}
+    for key, k in loot["currencies"].items():
+        kid, where = id_text(key), f"crates.yml:currencies.{id_text(key)}"
+        if not ID.fullmatch(kid):
+            raise ShapeError(f"{where}: the id is not lower-case text")
+        shape(k, "currency", where)
+        grammar(k["name"], where, "name", True)
+        keys[kid], providers[kid] = {"display": {"name": k["name"]}}, k["provider"]
+        if "icon" in k:  # key art as the store reads it
+            keys[kid]["item"] = {"item": {"Data": {"Value": f'{{id:"{k["icon"]}"}}'}}}  # the shape key_icon reads
+    placed = {b["crate"] for b in loot.get("blocks") or []}
+    for key, c in loot["crates"].items():
+        cid, where = id_text(key), f"crates.yml:crates.{id_text(key)}"
+        if not ID.fullmatch(cid):
+            raise ShapeError(f"{where}: the id is not lower-case text")
+        shape(c, "crate", where)
+        kid = c["currency"]
+        if kid not in keys:
+            raise ShapeError(f"{where}: currency '{kid}' is not in currencies")
+        if providers[kid] != "key":
+            raise ShapeError(f"{where}: is priced in {kid}, which is not a key; the wiki lists key crates only")
+        grammar(c["name"], where, "name", True)
+        if "%" in clean(c["name"]) + clean(loot["currencies"][kid]["name"]):  # the crate and key cells (9e.4)
+            raise ShapeError(f"{where}: the crate or key name has a %; no rates on the wiki")
+        for e in c["pool"]:
+            loot_yaml(e, where)
+    for kid, k in loot["currencies"].items():  # a key that prices no crate still reaches the smp-kits cells (9h.2)
+        if "%" in clean(k["name"]):
+            raise ShapeError(f"crates.yml:currencies.{id_text(kid)}: the name has a %; no rates on the wiki")
+    LISTING_SHAPE(listing, LISTING)
+    if sha is not None and listing["crates_sha256"] != sha:
+        raise ShapeError(f"{LISTING} is stale: its crates_sha256 {listing['crates_sha256']} is not {sha}, the sha256 of {LOOT}")
+    ids = [id_text(k) for k in loot["crates"]]
+    if [c["id"] for c in listing["crates"]] != ids:
+        raise ShapeError(f"{LISTING}: its crates {', '.join(c['id'] for c in listing['crates'])} are not those of crates.yml, "
+                         f"in order: {', '.join(ids)}")
+    listed = {c["id"]: c["rewards"] for c in listing["crates"]}
+    crates, rewards = {}, {}
+    for key, c in loot["crates"].items():
+        cid, where, kid = id_text(key), f"crates.yml:crates.{id_text(key)}", c["currency"]
+        rewards[cid] = {}
+        lrs = listed[cid]
+        if len(lrs) > len(c["pool"]):
+            raise ShapeError(f"{LISTING}: crate {cid} reward {lrs[len(c['pool'])]['id']} is not in crates.yml")
+        for i, e in enumerate(c["pool"]):
+            eid, reward = loot_entry(e, where, lrs[i] if i < len(lrs) else None)
+            if eid in rewards[cid]:
+                raise ShapeError(f"{where}.pool.{eid}: the entry id appears twice")
+            rewards[cid][eid] = reward
+        if "milestones" in c:
+            shape(c["milestones"], "milestones", f"{where}.milestones")
+            for i, s in enumerate(c["milestones"].get("steps") or []):
+                shape(s, "step", f"{where}.milestones.step {i + 1}")
+                if s["reward"] not in rewards[cid]:
+                    raise ShapeError(f"{where}: milestone step {i + 1} names entry {s['reward']}, which is not in its pool")
+        crates[f"{cid}.yml"] = {"display": {"name": c["name"]},
+                                "blocks": {"positions": {"blocks": [cid] if cid in placed else []}},
+                                "key_requirements": {"keys": {kid: {}}},
+                                "rewards": {"reward_list": {eid: {"reward_id": eid} for eid in rewards[cid]}}}
+    priced = {}
+    for f, c in crates.items():
+        priced.setdefault(next(iter(c["key_requirements"]["keys"])), []).append(f[:-4])
+    for kid, cids in priced.items():
+        if len(cids) > 1:
+            raise ShapeError(f"crates.yml:currencies.{kid}: prices crates {', '.join(cids)}; the wiki lists one crate per key")
+    return crates, rewards, keys
 
 
 def pass_reward(r, where):
@@ -609,6 +996,8 @@ def obtained(found):
 
 def gear_item(r):
     """A crate reward's own item when it is named gear (a custom name and enchantments), as (snbt, material)."""
+    if "gear" in r:  # crates.yml path: read from the parsed item (ec_from_loot)
+        return r["gear"]
     items = list(((r.get("items") or {}).get("item_list") or {}).values())
     if len(items) != 1:
         return None
@@ -638,9 +1027,12 @@ def build_crate_gear(rewards, cid, sources):
     for rid, r in sorted(rewards.get(cid, {}).items()):
         item = gear_item(r)
         if item and f"reward:{cid}/{rid}" in sources:
-            levels = SNBT_LEVEL.findall(SNBT_ENCHANTS.search(item[0]).group(1))
-            rows.append(Row([clean(snbt_custom_name(item[0])), ", ".join(f"{name(e)} {roman(int(lv))}" for e, lv in levels),
-                             obtained(sources[f"reward:{cid}/{rid}"])], icon(item[1])))
+            if "gear" in r:
+                gear, enchants, mat = item
+            else:  # shortcut: the ExcellentCrates SNBT regexes, delete with the old path after the cutover
+                levels = SNBT_LEVEL.findall(SNBT_ENCHANTS.search(item[0]).group(1))
+                gear, enchants, mat = clean(snbt_custom_name(item[0])), ", ".join(f"{name(e)} {roman(int(lv))}" for e, lv in levels), item[1]
+            rows.append(Row([gear, enchants, obtained(sources[f"reward:{cid}/{rid}"])], icon(mat)))
     return rows
 
 
@@ -774,10 +1166,22 @@ class Repo:
         return text
 
     def yaml(self, path):
-        data = yaml.load(self.text(path), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        if path == LOOT:  # the game's reader: SnakeYAML's types for plain scalars
+            try:
+                loot_keys(yaml.compose(self.text(path), Loader=LootLoader), [])
+                data = yaml.load(self.text(path), Loader=LootLoader)
+            except (yaml.YAMLError, RecursionError) as e:  # RecursionError: nested too deeply to parse (9i)
+                raise ShapeError(f"{path}: not YAML the wiki reads ({e})") from None
+        else:
+            data = yaml.load(self.text(path), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         if not isinstance(data, dict):
             raise ShapeError(f"{path}: top level is not a map")
         return data
+
+    def raw(self, path):
+        """The committed bytes (the listing hashes them; text() decodes them)."""
+        self.check(path)
+        return subprocess.run(["git", "-C", self.path, "show", f"{self.sha}:{path}"], capture_output=True, check=True).stdout
 
     def need_jar(self, *prefixes):
         """The plugin must be installed at the ref (its jar in plugins/), or the table is not built."""
@@ -796,23 +1200,57 @@ class Repo:
         return {f: self.yaml(f"{folder}/{f}") for f in sorted(out.split()) if f.endswith(suffix)}
 
 
+def loot_listing(smp):
+    """listing.json at the same ref as crates.yml, parsed; ec_from_loot checks its shape and its crates_sha256."""
+    try:
+        return json.loads(smp.text(LISTING))
+    except FileNotFoundError:
+        raise ShapeError(f"{LISTING} is missing at {smp.sha}; export it with lootadmin export listing") from None
+    except (ValueError, RecursionError) as e:  # RecursionError: nested too deeply to parse (9h.3)
+        raise ShapeError(f"{LISTING} is not JSON ({e})") from None
+
+
+def loot_layout(smp):
+    """None when the ref has no crates.yml, else a cached thunk -> ec_from_loot(crates.yml, listing.json). The new file is
+    the whole truth: an ExcellentCrates crate it lacks is not listed, and the log names it."""
+    if smp.git("cat-file", "-e", f"{smp.sha}:{LOOT}", ok=True) is None:
+        return None
+    cache = []
+
+    def read():
+        if not cache:
+            cache.append(ec_from_loot(smp.yaml(LOOT), loot_listing(smp), hashlib.sha256(smp.raw(LOOT)).hexdigest()))
+            old = smp.git("ls-tree", "--name-only", f"{smp.sha}:plugins/ExcellentCrates/objects/crate", ok=True) or ""
+            gone = sorted(f[:-4] for f in old.split() if f.endswith(".yml") and f not in cache[0][0])
+            if gone:
+                print(f"{LOOT} is the crate list; not listed (ExcellentCrates files only): {', '.join(gone)}", file=sys.stderr)
+        return cache[0]
+    return read
+
+
 def tables(smp, kit, dun):
     """Yield (id, title, repo, source, jars that must be installed, thunk -> (columns, rows, removed))."""
     ae, arena = "plugins/AdvancedEnchantments", "plugins/ChromaticArena"
 
     ec = "plugins/ExcellentCrates/objects"
+    # shortcut: the ExcellentCrates reading (keys, crates below) stays until the ChromaticLoot cutover is on mc-server main; delete it then.
     keys = lambda: {f[:-4]: v for f, v in smp.folder(f"{ec}/key").items()}
+    loot = loot_layout(smp)
+    if loot:
+        keys = lambda: loot()[2]
     yield ("enchants", "", smp, f"{ae}/enchantments.yml", ("AdvancedEnchantments-", "ChromaticCrafting"),
            lambda: build_enchants(smp.yaml(f"{ae}/enchantments.yml"), smp.yaml("plugins/ChromaticCrafting/upgrades.yml")))
     yield ("smp-kits", "Kits", smp, "plugins/Essentials/kits.yml", ("EssentialsX-",), lambda: (
            ["Kit", "Command", "Cooldown", "Contents"], build_smp_kits(smp.yaml("plugins/Essentials/kits.yml"), keys()), 0))
 
     def crates():
+        if loot:
+            return ["Crate", "Key", "Can contain"], build_smp_crates(*loot()), 0
         found = smp.folder(f"{ec}/crate")
         rewards = {f[:-4]: {r[:-4]: v for r, v in smp.folder(f"{ec}/reward/{f[:-4]}").items()} for f in found}
         return ["Crate", "Key", "Can contain"], build_smp_crates(found, rewards, keys()), 0
     # 7.x reads objects/; the crates/ and keys/ folders beside it are 6.x leftovers.
-    yield "smp-crates", "Crates", smp, f"{ec}/crate", ("ExcellentCrates-7.",), crates
+    yield ("smp-crates", "Crates", smp, LOOT if loot else f"{ec}/crate", () if loot else ("ExcellentCrates-7.",), crates)
     for track, title in (("free", "Battle Pass: free track"), ("premium", "Battle Pass: Chroma track")):
         path = f"plugins/BattlePass/passes/{track}.yml"
         yield (f"battlepass-{track}", title, smp, path, ("BattlePass-",), lambda path=path: (["Tier", "Reward"],
@@ -832,10 +1270,10 @@ def tables(smp, kit, dun):
            build_shop(kit.yaml(f"{arena}/shop.yml")), 0))
     yield ("pvp-arsenal-crate", "Arsenal Crate", kit, "plugins/ChromaticLoot/crates.yml", ca + ("ChromaticLoot.jar",), lambda: (["Tier", "Contents"],
            build_arsenal(kit.yaml("plugins/ChromaticLoot/crates.yml"), kit.yaml(f"{arena}/ffa-kits.yml")), 0))
-    yield from gear_tables(smp, dun)
+    yield from gear_tables(smp, dun, loot)
 
 
-def gear_tables(smp, dun):
+def gear_tables(smp, dun, loot=None):
     ae, cc, ec = "plugins/AdvancedEnchantments", "plugins/ChromaticCrafting", "plugins/ExcellentCrates/objects"
     rec = f"{cc}/recipes"
     cache = {}
@@ -854,8 +1292,11 @@ def gear_tables(smp, dun):
                                                 or k.split(":")[1] in rendered)
                             else icon((it.get("resource") or {}).get("material") or it.get("material"))) for k, it in ia_items.items()}
             recipes = {f: smp.yaml(f"{rec}/{f}.yml") for f in ("gear", "zone_sets", "shards", "clusters", "apex")}
-            crates = smp.folder(f"{ec}/crate")
-            rewards = {f[:-4]: {r[:-4]: v for r, v in smp.folder(f"{ec}/reward/{f[:-4]}").items()} for f in crates}
+            if loot:
+                crates, rewards, _ = loot()
+            else:  # shortcut: ExcellentCrates until the ChromaticLoot cutover is on mc-server main; delete it then.
+                crates = smp.folder(f"{ec}/crate")
+                rewards = {f[:-4]: {r[:-4]: v for r, v in smp.folder(f"{ec}/reward/{f[:-4]}").items()} for f in crates}
             ae_by_ia = {p["itemsadder"]: f"{f[:-4]}/{slot}" for f, s in sets.items()
                         for slot, p in (s.get("items") or {}).items() if isinstance(p, dict) and p.get("itemsadder")}
             hw = hw_literals(dun.text("tools/hw_gear.py"))
@@ -872,7 +1313,7 @@ def gear_tables(smp, dun):
         smp.need_jar(*jars, "ChromaticDungeons")
         return ctx()
 
-    jars = ("AdvancedEnchantments-", "ChromaticCrafting", "ItemsAdder_", "ExcellentCrates-7.")
+    jars = ("AdvancedEnchantments-", "ChromaticCrafting", "ItemsAdder_") + (() if loot else ("ExcellentCrates-7.",))
     piece_cols = ["Piece", "Enchants", "Bonus", "Obtained"]
     for tid, title, prefix in (("gear-chromatic", "Chromatic gear", "Chromatic"),
                                ("gear-living-prism", "Living Prism gear", "LivingPrism"),
@@ -887,7 +1328,7 @@ def gear_tables(smp, dun):
     yield ("gear-heartgrown", "Heartgrown armour and the Branch of Heartwood", dun, hwsrc, (), lambda: (
            ["Piece", "Set", "Enchants", "Obtained"], build_hw_pieces(hw_ctx()["hw"], ctx()["sources"], True), 0))
     for tid, title, cid in (("gear-corrupted", "Corrupted gear", "chroma_crate"), ("gear-voter", "Voter armour", "vote_crate")):
-        yield (tid, title, smp, f"{ec}/reward/{cid}", jars, lambda cid=cid: (["Piece", "Enchants", "Obtained"],
+        yield (tid, title, smp, LOOT if loot else f"{ec}/reward/{cid}", jars, lambda cid=cid: (["Piece", "Enchants", "Obtained"],
                build_crate_gear(ctx()["rewards"], cid, ctx()["sources"]), 0))
     yield ("gear-shards", "Shards", smp, f"{ae}/armorSets", jars, lambda: (["Shard", "Effect", "Obtained"],
            build_shards(ctx()["sets"], ctx()["ench"], ctx()["ia_icons"], ctx()["sources"]), 0))
@@ -1147,14 +1588,55 @@ def run(smp_ref, kit_ref, out_dir, dun_ref=REFS["dungeons"]):
     # A hit blocks its table (never written, old copy removed) and fails the run; the clean tables are still written.
     blocked = [msg for msg in (guard(t, terms) for t in out) if msg]
     out = [t for t in out if not guard(t, terms)]
+    # Every table is written beside its file as .tmp and replaced straight over it; each previous table is first COPIED
+    # to .bak (the live file is never moved, so a hard kill can leave extra files but never a missing table). On any
+    # failure every table touched is put back from its copy (or removed if it is new), each restore on its own, and a
+    # copy whose restore failed stays on disk.
     out_dir.mkdir(parents=True, exist_ok=True)
-    keep = {t["id"] for t in out} | {s.split()[0] for s in skipped}
-    for old in out_dir.glob("*.json"):
-        if old.stem not in keep:
-            old.unlink()
-    for t in out:
-        (out_dir / f"{t['id']}.json").write_text(json.dumps(t, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    written = {t["id"] for t in out}
+    keep = written | {s.split()[0] for s in skipped}
+    targets = [out_dir / f"{t['id']}.json" for t in out]
+    stale = [p for p in out_dir.glob("*.json") if p.is_file() and p.stem not in keep]
+    previous = [p for p in targets + stale if p.is_file()]
+    done = []
+    try:
+        for t, p in zip(out, targets):
+            p.with_name(p.name + ".tmp").write_text(json.dumps(t, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        for p in previous:
+            shutil.copy2(p, p.with_name(p.name + ".bak"))
+        for p in targets:
+            done.append(p)  # before the replace: an interrupt right after it must still undo it
+            os.replace(p.with_name(p.name + ".tmp"), p)
+        for p in stale:
+            done.append(p)
+            p.unlink()
+    except BaseException:  # KeyboardInterrupt too
+        lost = []
+        for p in done:
+            try:
+                if p in previous:
+                    os.replace(p.with_name(p.name + ".bak"), p)
+                else:
+                    p.unlink(missing_ok=True)
+            except OSError:  # its .bak stays on disk; the other restores still run
+                lost.append(p.stem)
+        # the .tmp files, and the copies no restore needs (their table was never touched), go
+        for f in [p.with_name(p.name + ".tmp") for p in targets] + [p.with_name(p.name + ".bak") for p in previous
+                                                                    if p.stem not in lost]:
+            try:
+                f.unlink(missing_ok=True)
+            except OSError:
+                pass
+        if lost:
+            raise NotRestored(", ".join(lost)) from None
+        raise
+    for p in [*out_dir.glob("*.json.tmp"), *out_dir.glob("*.json.bak")]:
+        p.unlink()
     return out, skipped, removed, notes, blocked
+
+
+class NotRestored(OSError):
+    """A failed write phase could not put these tables back (their previous copy is left as .json.bak)."""
 
 
 def main(argv=None):
@@ -1169,6 +1651,13 @@ def main(argv=None):
         out, skipped, removed, notes, blocked = run(a.smp_ref, a.kit_ref, a.out, a.dun_ref)
     except ShapeError as e:
         print(f"facts.py: {e}", file=sys.stderr)
+        return 1
+    except NotRestored as e:
+        print(f"facts.py: writing {a.out} failed and {e} could not be put back (the previous copy is left as .json.bak)",
+              file=sys.stderr)
+        return 1
+    except (OSError, KeyboardInterrupt) as e:
+        print(f"facts.py: writing {a.out} failed, the previous files are kept ({e or 'interrupted'})", file=sys.stderr)
         return 1
     for t in out:
         print(f"{t['id']}: {len(t['rows'])} rows ({t['source']} @ {t['ref']})")

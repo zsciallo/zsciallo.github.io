@@ -1,0 +1,53 @@
+currencies:
+  k1: {provider: key, name: Key One}
+rarities: [COMMON]
+crates:
+  c1:
+    name: Crate One
+    currency: k1
+    price: 1
+    pool:
+    - id: r1
+      name: 'Prize'
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      grants: ['item:{count:3,id:"minecraft:stone"}']
+      limit: {global: 0x10}
+    - id: r2
+      name: 'Prize'
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      grants: ['item:{count:3,id:"minecraft:stone"}']
+      limit: {global: 0b11}
+    - id: r3
+      name: 'Prize'
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      grants: ['item:{count:3,id:"minecraft:stone"}']
+      limit: {global: +5}
+    - id: r4
+      name: 'Prize'
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      grants: ['item:{count:3,id:"minecraft:stone"}']
+      limit: {global: 1_000}
+    - id: r5
+      name: 'Prize'
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      grants: ['item:{count:3,id:"minecraft:stone"}']
+      limit: {global: 010}
+    - id: r6
+      name: 'Prize'
+      icon: minecraft:stone
+      rarity: COMMON
+      weight: 1
+      grants: ['item:{count:3,id:"minecraft:stone"}']
+    milestones:
+      steps: [{openings: 0x20, reward: r6}]
+blocks: [{world: spawn, x: 0, y: 0, z: 0, crate: c1}]
