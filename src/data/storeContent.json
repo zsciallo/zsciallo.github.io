@@ -1,8 +1,8 @@
 {
   "source": {
     "repo": "mc-server",
-    "ref": "origin/main",
-    "commit": "87e1471f7c23fea5d8f886df3c10088438649bd3"
+    "ref": "75b083c5c67df59103dfda02e5cfad812aad00ab",
+    "commit": "75b083c5c67df59103dfda02e5cfad812aad00ab"
   },
   "vanillaIcons": [
     "amethyst_cluster",
@@ -62,6 +62,7 @@
     "netherite_ingot",
     "netherite_leggings",
     "netherite_pickaxe",
+    "netherite_scrap",
     "netherite_shovel",
     "netherite_spear",
     "netherite_sword",
@@ -76,6 +77,7 @@
     "rib_armor_trim_smithing_template",
     "sentry_armor_trim_smithing_template",
     "shaper_armor_trim_smithing_template",
+    "shield",
     "shulker_spawn_egg",
     "silence_armor_trim_smithing_template",
     "slime_spawn_egg",
@@ -3479,6 +3481,455 @@
         {
           "type": "text",
           "text": "70,000 Prism Coins added to your ChromaPVP balance. Spend them in game on crates, cosmetics, supplies, permanent upgrades and extra stash pages."
+        }
+      ]
+    },
+    "7882963": {
+      "kind": "crate_key",
+      "summary": "Opens the Christmas Crate: 31 possible rewards",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1x Christmas Key. Each key opens the Christmas Crate once and gives you one of the 31 rewards below."
+        },
+        {
+          "type": "rewards",
+          "title": "Christmas Crate rewards",
+          "note": "Sugar Crash is limited to 1 for the whole server: once it has been pulled, it can no longer drop from this crate.",
+          "groups": [
+            {
+              "rarity": "peppermint",
+              "label": "Peppermint",
+              "items": [
+                {
+                  "icon": "mc:mace",
+                  "name": "Sugar Crash",
+                  "glow": true,
+                  "enchants": [
+                    "Breach IV",
+                    "Density VI",
+                    "Mending",
+                    "Unbreaking III",
+                    "Wind Burst III"
+                  ],
+                  "lore": [
+                    "◈ Christmas Arsenal",
+                    "“Peppermint flavoured concussion.”",
+                    "",
+                    "✦ 1 OF 1 ✦",
+                    "",
+                    "* A hit throws nearby mobs back and gives them Slowness II for 3 s"
+                  ]
+                }
+              ]
+            },
+            {
+              "rarity": "festive",
+              "label": "Festive",
+              "items": [
+                {
+                  "icon": "mc:netherite_sword",
+                  "name": "Silent Night",
+                  "glow": true,
+                  "enchants": [
+                    "Looting III",
+                    "Mending",
+                    "Sharpness VII",
+                    "Unbreaking III"
+                  ],
+                  "lore": [
+                    "◈ Christmas Arsenal",
+                    "“All is calm. Briefly.”",
+                    "",
+                    "* Hits can slow the target, Slowness I for 3 s."
+                  ]
+                },
+                {
+                  "icon": "mc:netherite_sword",
+                  "name": "The Naughty List",
+                  "glow": true,
+                  "enchants": [
+                    "Looting III",
+                    "Mending",
+                    "Sharpness VII",
+                    "Unbreaking III"
+                  ]
+                },
+                {
+                  "icon": "mc:bow",
+                  "name": "Red Nose",
+                  "glow": true,
+                  "enchants": [
+                    "Flame",
+                    "Infinity",
+                    "Mending",
+                    "Power VII",
+                    "Punch II",
+                    "Unbreaking III"
+                  ],
+                  "lore": [
+                    "◈ Christmas Arsenal",
+                    "“The other reindeer stopped laughing.”",
+                    "",
+                    "* A hit mob glows and is slowed"
+                  ]
+                },
+                {
+                  "icon": "mc:crossbow",
+                  "name": "Nutcracker",
+                  "glow": true,
+                  "enchants": [
+                    "Mending",
+                    "Piercing VII",
+                    "Quick Charge V",
+                    "Unbreaking III"
+                  ]
+                }
+              ]
+            },
+            {
+              "rarity": "mythic",
+              "label": "Mythic",
+              "items": [
+                {
+                  "icon": "mc:netherite_helmet",
+                  "name": "Santa's Hat",
+                  "glow": true,
+                  "enchants": [
+                    "Aqua Affinity",
+                    "Mending",
+                    "Protection V",
+                    "Respiration III",
+                    "Unbreaking III"
+                  ],
+                  "lore": [
+                    "◈ Santa Set",
+                    "“One size fits all chimneys.”",
+                    "",
+                    "SET BONUS",
+                    "* Speed I",
+                    "(Requires all 4 Santa pieces.)"
+                  ]
+                },
+                {
+                  "icon": "custom:christmas/santas_coat",
+                  "name": "Santa's Coat",
+                  "glow": true,
+                  "enchants": [
+                    "Mending",
+                    "Protection V",
+                    "Unbreaking III"
+                  ],
+                  "lore": [
+                    "◈ Santa Set",
+                    "“Red hides the soot.”",
+                    "",
+                    "SET BONUS",
+                    "* Speed I",
+                    "(Requires all 4 Santa pieces.)"
+                  ]
+                },
+                {
+                  "icon": "custom:christmas/santas_breeches",
+                  "name": "Santa's Breeches",
+                  "glow": true,
+                  "enchants": [
+                    "Mending",
+                    "Protection V",
+                    "Swift Sneak III",
+                    "Unbreaking III"
+                  ],
+                  "lore": [
+                    "◈ Santa Set",
+                    "“Room for one more cookie.”",
+                    "",
+                    "SET BONUS",
+                    "* Speed I",
+                    "(Requires all 4 Santa pieces.)"
+                  ]
+                },
+                {
+                  "icon": "custom:christmas/chimney_stompers",
+                  "name": "Chimney Stompers",
+                  "glow": true,
+                  "enchants": [
+                    "Depth Strider III",
+                    "Feather Falling IV",
+                    "Mending",
+                    "Protection V",
+                    "Unbreaking III"
+                  ],
+                  "lore": [
+                    "◈ Santa Set",
+                    "“Wipe your feet on the way down.”",
+                    "",
+                    "SET BONUS",
+                    "* Speed I",
+                    "(Requires all 4 Santa pieces.)"
+                  ]
+                },
+                {
+                  "icon": "mc:ominous_trial_key",
+                  "name": "Christmas Key x3"
+                },
+                {
+                  "icon": "mc:emerald_block",
+                  "name": "$2,000,000"
+                }
+              ]
+            },
+            {
+              "rarity": "legendary",
+              "label": "Legendary",
+              "items": [
+                {
+                  "icon": "mc:netherite_axe",
+                  "name": "Yule Logger",
+                  "glow": true,
+                  "enchants": [
+                    "Efficiency VI",
+                    "Looting III",
+                    "Mending",
+                    "Sharpness VII",
+                    "Unbreaking III"
+                  ],
+                  "lore": [
+                    "◈ Christmas Tools",
+                    "“Bring the whole tree home.”",
+                    "",
+                    "* Fells the whole tree"
+                  ]
+                },
+                {
+                  "icon": "mc:netherite_pickaxe",
+                  "name": "Lump of Coal",
+                  "glow": true,
+                  "enchants": [
+                    "Efficiency VI",
+                    "Fortune IV",
+                    "Mending",
+                    "Unbreaking III"
+                  ],
+                  "lore": [
+                    "◈ Christmas Tools",
+                    "“Somebody was naughty.”",
+                    "",
+                    "* Mines the whole ore vein"
+                  ]
+                },
+                {
+                  "icon": "mc:netherite_shovel",
+                  "name": "Snow Plow",
+                  "glow": true,
+                  "enchants": [
+                    "Efficiency VI",
+                    "Fortune IV",
+                    "Mending",
+                    "Unbreaking III"
+                  ],
+                  "lore": [
+                    "◈ Christmas Tools",
+                    "“Nobody asked for the whole drive.”",
+                    "",
+                    "* Digs 3x3"
+                  ]
+                },
+                {
+                  "icon": "mc:netherite_hoe",
+                  "name": "Ho Ho Hoe",
+                  "glow": true,
+                  "enchants": [
+                    "Efficiency VI",
+                    "Fortune V",
+                    "Mending",
+                    "Unbreaking III"
+                  ],
+                  "lore": [
+                    "◈ Christmas Tools",
+                    "“Laughs at weeds.”",
+                    "",
+                    "* Harvests 3x3 crops"
+                  ]
+                },
+                {
+                  "icon": "mc:fishing_rod",
+                  "name": "Reel Deer",
+                  "glow": true,
+                  "enchants": [
+                    "Luck Of The Sea V",
+                    "Lure III",
+                    "Mending",
+                    "Unbreaking III"
+                  ],
+                  "lore": [
+                    "◈ Christmas Tools",
+                    "“Nothing biting? Try carrots.”",
+                    "",
+                    "* Luck II while held"
+                  ]
+                },
+                {
+                  "icon": "mc:shield",
+                  "name": "Cookie Sheet",
+                  "glow": true,
+                  "enchants": [
+                    "Mending",
+                    "Unbreaking X"
+                  ],
+                  "lore": [
+                    "◈ Christmas Arsenal",
+                    "“Still warm. Do not lick.”",
+                    "",
+                    "* Blocking a hit knocks the attacker back"
+                  ]
+                },
+                {
+                  "icon": "mc:netherite_scrap",
+                  "name": "Jingle Bell",
+                  "lore": [
+                    "◈ Christmas Tools",
+                    "“Rings all the way.”",
+                    "",
+                    "* Saturation while held",
+                    "* Stops for 10 seconds after a player fight"
+                  ]
+                },
+                {
+                  "icon": "mc:ominous_trial_key",
+                  "name": "Christmas Key x2"
+                },
+                {
+                  "icon": "mc:emerald_block",
+                  "name": "$1,500,000"
+                }
+              ]
+            },
+            {
+              "rarity": "epic",
+              "label": "Epic",
+              "items": [
+                {
+                  "icon": "mc:ominous_trial_key",
+                  "name": "Christmas Key"
+                },
+                {
+                  "icon": "mc:emerald_block",
+                  "name": "$1,250,000"
+                },
+                {
+                  "icon": "mc:elytra",
+                  "name": "Elytra"
+                }
+              ]
+            },
+            {
+              "rarity": "rare",
+              "label": "Rare",
+              "items": [
+                {
+                  "icon": "mc:emerald_block",
+                  "name": "$1,000,000"
+                },
+                {
+                  "icon": "mc:enchanted_book",
+                  "name": "Random Legendary Book",
+                  "glow": true,
+                  "lore": [
+                    "One random Legendary enchantment book."
+                  ]
+                },
+                {
+                  "icon": "mc:netherite_ingot",
+                  "name": "Netherite Ingot",
+                  "qty": 2
+                },
+                {
+                  "icon": "mc:amethyst_shard",
+                  "name": "2,000 Prism Shards",
+                  "lore": [
+                    "Spent at /craft."
+                  ]
+                }
+              ]
+            },
+            {
+              "rarity": "uncommon",
+              "label": "Uncommon",
+              "items": [
+                {
+                  "icon": "mc:emerald_block",
+                  "name": "$750,000"
+                },
+                {
+                  "icon": "mc:enchanted_book",
+                  "name": "Random Ultimate Book",
+                  "glow": true,
+                  "lore": [
+                    "One random Ultimate enchantment book."
+                  ]
+                },
+                {
+                  "icon": "mc:amethyst_shard",
+                  "name": "1,500 Prism Shards",
+                  "lore": [
+                    "Spent at /craft."
+                  ]
+                }
+              ]
+            },
+            {
+              "rarity": "common",
+              "label": "Common",
+              "items": [
+                {
+                  "icon": "mc:emerald_block",
+                  "name": "$500,000"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "perks",
+          "title": "Guaranteed milestone rewards",
+          "note": "Earned by opening this crate, on top of what each key gives. The track restarts after the last milestone.",
+          "items": [
+            {
+              "icon": "mc:amethyst_shard",
+              "text": "1,500 Prism Shards",
+              "detail": "At 2 opens"
+            },
+            {
+              "icon": "mc:ominous_trial_key",
+              "text": "Christmas Key",
+              "detail": "At 3 opens"
+            },
+            {
+              "icon": "mc:emerald_block",
+              "text": "$1,250,000",
+              "detail": "At 6 opens"
+            },
+            {
+              "icon": "mc:ominous_trial_key",
+              "text": "Christmas Key x2",
+              "detail": "At 10 opens"
+            },
+            {
+              "icon": "mc:netherite_helmet",
+              "text": "Santa's Hat",
+              "detail": "At 15 opens"
+            },
+            {
+              "icon": "mc:emerald_block",
+              "text": "$2,000,000",
+              "detail": "At 20 opens"
+            },
+            {
+              "icon": "mc:netherite_sword",
+              "text": "The Naughty List",
+              "detail": "At 25 opens"
+            }
+          ]
         }
       ]
     }
