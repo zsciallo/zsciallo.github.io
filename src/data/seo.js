@@ -405,7 +405,7 @@ export function llmsTxt() {
     '',
     '## Join',
     '',
-    `- Java Edition: connect to ${GAME_ADDRESS}. Any Java version up to 26.3 connects.`,
+    `- Java Edition: connect to ${GAME_ADDRESS}. Any Java version up to 26.4 connects.`,
     `- Bedrock Edition: the same address, ${GAME_ADDRESS}, port 19132.`,
     '- There is no whitelist and no application.',
     '',

@@ -26,7 +26,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SMP_REPO = "F:/Work/minecraft/mc-server"
-NAMESPACES = ("chromatic", "living_prism", "halloween", "shards", "clusters")
+NAMESPACES = ("chromatic", "living_prism", "halloween", "christmas", "shards", "clusters")
 MANIFEST = os.path.join(HERE, "tools", "wiki", "rendered_icons.json")
 OUT = os.path.join(HERE, "public", "wiki", "icons")
 NAME = re.compile(r"^[a-z0-9_]+$")

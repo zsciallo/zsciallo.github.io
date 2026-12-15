@@ -2,7 +2,7 @@
  "id": "smp-kits",
  "title": "Kits",
  "source": "mc-server:plugins/Essentials/kits.yml",
- "ref": "90c72ebf",
+ "ref": "75b083c5",
  "columns": [
   "Kit",
   "Command",

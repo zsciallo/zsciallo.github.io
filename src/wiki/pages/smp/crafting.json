@@ -79,7 +79,7 @@
       ]}
     ]},
     {"h": "Repair and shattered gear", "blocks": [
-      {"p": "Chromatic, Halloween and Living Prism gear does not break when it runs out of durability. It turns into a **Shattered** item that keeps everything inside it: enchants, upgrades, prefix and StatTrak. You cannot wear or use it."},
+      {"p": "Chromatic, Halloween, Christmas and Living Prism gear does not break when it runs out of durability. It turns into a **Shattered** item that keeps everything inside it: enchants, upgrades, prefix and StatTrak. You cannot wear or use it."},
       {"p": "Repair it with `/craft repair` or by right-clicking it. A repair costs half of what the item's recipe costs, in money, Prism Shards and materials, and the item comes back with full durability."}
     ]},
     {"h": "Salvage", "blocks": [

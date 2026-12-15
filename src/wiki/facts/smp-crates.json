@@ -2,13 +2,18 @@
  "id": "smp-crates",
  "title": "Crates",
  "source": "mc-server:plugins/ChromaticLoot/crates.yml",
- "ref": "90c72ebf",
+ "ref": "75b083c5",
  "columns": [
   "Crate",
   "Key",
   "Can contain"
  ],
  "rows": [
+  [
+   "Christmas Crate",
+   "Christmas Key",
+   "Sugar Crash, Silent Night, The Naughty List, Red Nose, Nutcracker, Santa's Hat, Santa's Coat, Santa's Breeches, Chimney Stompers, Christmas Key x3, $2,000,000, Yule Logger, Lump of Coal, Snow Plow, Ho Ho Hoe, Reel Deer, Cookie Sheet, Jingle Bell, Christmas Key x2, $1,500,000, Christmas Key, $1,250,000, Elytra, $1,000,000, Random Legendary Book, Netherite Ingot x2, 2,000 Prism Shards, $750,000, Random Ultimate Book, 1,500 Prism Shards, $500,000"
+  ],
   [
    "Chroma Crate",
    "Chroma Key",
@@ -41,6 +46,7 @@
   ]
  ],
  "icons": [
+  "ominous_trial_key",
   "trial_key",
   "ominous_trial_key",
   "nether_star",

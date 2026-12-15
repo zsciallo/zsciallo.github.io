@@ -1,0 +1,45 @@
+{
+  "title": "Christmas Gear",
+  "half": "gear",
+  "live": true,
+  "icon": "santas_coat",
+  "image": {"src": "/wiki/icons/santas_coat.png", "alt": "Santa's Coat, the Christmas chestplate"},
+  "summary": "**Christmas Gear** is the Christmas 2026 line: the Santa Set, six weapons, five tools and the Jingle Bell. All of it comes from the Christmas Crate.",
+  "infobox": [
+    ["Server", "SMP"],
+    ["Type", "Gear"],
+    ["Event", "Christmas 2026"],
+    ["Crate", "Christmas Crate"],
+    ["Kept on death", "Yes"]
+  ],
+  "sections": [
+    {"h": "Obtaining", "blocks": [
+      {"p": "Every piece comes from the [Christmas Crate](/wiki/smp/crates/) at spawn, which opens with a Christmas Key. Santa's Hat and The Naughty List are also crate milestone rewards."},
+      {"ul": [
+        "{{icon:santas_coat}} The Santa Set: Santa's Hat, Santa's Coat, Santa's Breeches and Chimney Stompers. Wear all four for Speed I.",
+        "{{icon:silent_night}} Weapons: Silent Night, The Naughty List, Red Nose, Nutcracker, Sugar Crash and the Cookie Sheet shield.",
+        "{{icon:yule_logger}} Tools: Yule Logger, Lump of Coal, Snow Plow, Ho Ho Hoe and Reel Deer.",
+        "{{icon:jingle_bell}} The Jingle Bell, held in your off hand."
+      ]}
+    ]},
+    {"h": "Pieces", "blocks": [
+      {"p": "A new piece comes with these enchants. The bonus is the ability its lore describes."},
+      {"facts": "gear-christmas"}
+    ]},
+    {"h": "Sugar Crash", "blocks": [
+      {"p": "Sugar Crash, the candy cane mace, is a 1 of 1. Only one copy exists on the whole server, and its lore says so."}
+    ]},
+    {"h": "Jingle Bell and Yule Logger", "blocks": [
+      {"p": "Hold the Jingle Bell in your off hand for Saturation. It pauses for 10 seconds after you take or deal damage."},
+      {"p": "Yule Logger fells the whole tree only while you sneak and stand on natural ground."}
+    ]},
+    {"h": "Keeping and repairing", "blocks": [
+      {"p": "Christmas gear says **It seems bound to you** in its lore and stays with you when you die. See [Keep-on-Death Gear](/wiki/smp/keep-on-death/)."},
+      {"p": "Like Chromatic and Halloween gear, it shatters instead of breaking when its durability runs out. Repair it with `/craft repair`."}
+    ]}
+  ],
+  "history": [
+    {"date": "2026-12-15", "text": "Added Christmas gear: the Santa Set, six weapons, five tools and the Jingle Bell, all from the new Christmas Crate."}
+  ],
+  "related": ["smp/crates", "smp/keep-on-death", "smp/enchants", "gear/halloween", "gear/chromatic"]
+}

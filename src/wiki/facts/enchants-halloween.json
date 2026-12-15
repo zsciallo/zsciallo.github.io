@@ -2,7 +2,7 @@
  "id": "enchants-halloween",
  "title": "Halloween gear enchants",
  "source": "mc-server:plugins/AdvancedEnchantments/enchantments.yml",
- "ref": "90c72ebf",
+ "ref": "75b083c5",
  "columns": [
   "Enchant",
   "Max level",

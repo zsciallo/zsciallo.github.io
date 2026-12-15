@@ -2,7 +2,7 @@
  "id": "gear-gem-fees",
  "title": "Gem fees",
  "source": "mc-server:plugins/ChromaticCrafting/gems.yml",
- "ref": "90c72ebf",
+ "ref": "75b083c5",
  "columns": [
   "Action",
   "Cost"

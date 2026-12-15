@@ -27,7 +27,7 @@
     ]},
     {"h": "Tips", "blocks": [
       {"ul": [
-        "A shattered Chromatic, Halloween or Living Prism item keeps its StatTrak count.",
+        "A shattered Chromatic, Halloween, Christmas or Living Prism item keeps its StatTrak count.",
         "{{icon:chest}} The Living Prism Crate can also give a Sell Chest, an auto-sell chest that sells what is inside on a timer and pays you, even while you are offline. See [Spawners and Hoppers](/wiki/smp/spawners-and-hoppers/)."
       ]}
     ]}

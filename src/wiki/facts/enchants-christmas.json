@@ -1,0 +1,93 @@
+{
+ "id": "enchants-christmas",
+ "title": "Christmas gear enchants",
+ "source": "mc-server:plugins/AdvancedEnchantments/enchantments.yml",
+ "ref": "75b083c5",
+ "columns": [
+  "Enchant",
+  "Max level",
+  "Applies to",
+  "What it does"
+ ],
+ "rows": [
+  [
+   "Checked Twice",
+   "1",
+   "Swords",
+   "Critical hits deal 30% more damage."
+  ],
+  [
+   "Clear the Drive",
+   "1",
+   "Shovels",
+   "Digs a 3x3 area."
+  ],
+  [
+   "Crack",
+   "1",
+   "Crossbows",
+   "25% of bolts ignore armour."
+  ],
+  [
+   "Crash",
+   "1",
+   "Maces",
+   "A hit throws nearby mobs back and gives them Slowness II for 3 s."
+  ],
+  [
+   "Fresh Out the Oven",
+   "1",
+   "Shields",
+   "Blocking a hit knocks the attacker back."
+  ],
+  [
+   "Frostbite",
+   "1",
+   "Swords",
+   "Hits can slow the target, Slowness I for 3 s."
+  ],
+  [
+   "Harvest Feast",
+   "1",
+   "Hoes",
+   "Harvesting a grown crop reaps a 3x3 around it."
+  ],
+  [
+   "Light the Way",
+   "1",
+   "Bows",
+   "Mobs you hit glow and are slowed."
+  ],
+  [
+   "Lucky Catch",
+   "1",
+   "Fishing rods",
+   "Grants Luck II while held."
+  ],
+  [
+   "Stocking Filler",
+   "1",
+   "Pickaxes",
+   "Mines the whole ore vein at once."
+  ],
+  [
+   "Timber",
+   "1",
+   "Axes",
+   "Sneak and chop to fell the whole tree."
+  ]
+ ],
+ "icons": [
+  "enchanted_book",
+  "enchanted_book",
+  "crossbow",
+  "mace",
+  "shield",
+  "enchanted_book",
+  "enchanted_book",
+  "bow",
+  "fishing_rod",
+  "enchanted_book",
+  "enchanted_book"
+ ]
+}

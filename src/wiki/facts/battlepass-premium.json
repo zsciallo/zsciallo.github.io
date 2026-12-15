@@ -2,7 +2,7 @@
  "id": "battlepass-premium",
  "title": "Battle Pass: Chroma track",
  "source": "mc-server:plugins/BattlePass/passes/premium.yml",
- "ref": "90c72ebf",
+ "ref": "75b083c5",
  "columns": [
   "Tier",
   "Reward"

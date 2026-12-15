@@ -4,11 +4,11 @@
   "live": true,
   "icon": "recovery_compass",
   "image": {"src": "/store/icons/living_prism/living_prism_chestplate.png", "alt": "A Living Prism Chestplate"},
-  "summary": "**Keep-on-Death Gear** is the SMP rule that Chromatic, Halloween and Living Prism gear stays with you when you die.",
+  "summary": "**Keep-on-Death Gear** is the SMP rule that Chromatic, Halloween, Christmas and Living Prism gear stays with you when you die.",
   "infobox": [
     ["Server", "SMP"],
     ["Type", "Rule"],
-    ["Kept", "Chromatic, Halloween, Living Prism, Shattered gear"],
+    ["Kept", "Chromatic, Halloween, Christmas, Living Prism, Shattered gear"],
     ["Death fee", "0.5% of your balance"],
     ["Combat log", "5% of your balance"]
   ],
@@ -19,8 +19,9 @@
       {"ul": [
         "{{icon:chromatic_chestplate}} Every Chromatic item: weapons, tools and armour.",
         "{{icon:widow_chestplate}} The Halloween set.",
+        "{{icon:santas_coat}} Christmas gear: the Santa Set, weapons, tools and the Jingle Bell.",
         "{{icon:living_prism_chestplate}} Living Prism gear: armour, sword, bow, crossbow, tools, spear, mace and wings.",
-        "Shattered gear (a broken Chromatic, Halloween or Living Prism item waiting for repair)."
+        "Shattered gear (a broken Chromatic, Halloween, Christmas or Living Prism item waiting for repair)."
       ]},
       {"p": "Bound gear says **It seems bound to you** in its lore. Living Prism and Prismatic Resin materials are not gear, and they drop. So do old Chromatic armour pieces made before the switch to the current items."}
     ]},
@@ -44,7 +45,8 @@
     ]}
   ],
   "history": [
+    {"date": "2026-12-15", "text": "Christmas gear stays with you when you die."},
     {"date": "2026-09-30", "text": "Dying or logging out in combat now costs a fee."}
   ],
-  "related": ["smp/crafting", "smp/dungeons", "smp/auction-house", "smp/claims", "gear/chromatic", "gear/living-prism", "gear/halloween"]
+  "related": ["smp/crafting", "smp/dungeons", "smp/auction-house", "smp/claims", "gear/chromatic", "gear/living-prism", "gear/halloween", "gear/christmas"]
 }

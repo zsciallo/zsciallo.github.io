@@ -31,7 +31,7 @@ from fetch_icons import download  # noqa: E402  same sources, same request heade
 MATERIAL = re.compile(r"^[a-z0-9_]+$")
 TOKEN = re.compile(r"\{\{icon:([a-z0-9_]+)\}\}")
 SMP_REPO = "F:/Work/minecraft/mc-server"
-IA_NAMESPACES = ("chromatic", "living_prism", "halloween", "shards", "clusters")
+IA_NAMESPACES = ("chromatic", "living_prism", "halloween", "christmas", "shards", "clusters")
 TEXTURE = re.compile(r"^[a-z0-9_]+$")  # one file in textures/: no folder (animated/), no ".."
 
 

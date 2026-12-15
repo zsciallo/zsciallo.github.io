@@ -1,0 +1,128 @@
+{
+ "id": "gear-christmas",
+ "title": "Christmas gear",
+ "source": "mc-server:plugins/AdvancedEnchantments/armorSets",
+ "ref": "75b083c5",
+ "columns": [
+  "Piece",
+  "Enchants",
+  "Bonus",
+  "Obtained"
+ ],
+ "rows": [
+  [
+   "Cookie Sheet",
+   "Unbreaking X, Mending I, Fresh Out the Oven I",
+   "Blocking a hit knocks the attacker back",
+   "Christmas Crate"
+  ],
+  [
+   "Ho Ho Hoe",
+   "Efficiency VI, Fortune V, Unbreaking III, Mending I, Harvest Feast I",
+   "Harvests 3x3 crops",
+   "Christmas Crate"
+  ],
+  [
+   "Jingle Bell",
+   "Jingle Bell I",
+   "Saturation while held; Stops for 10 seconds after you take damage or hit a player",
+   "Christmas Crate"
+  ],
+  [
+   "Lump of Coal",
+   "Efficiency VI, Fortune IV, Unbreaking III, Mending I, Stocking Filler I",
+   "Mines the whole ore vein",
+   "Christmas Crate"
+  ],
+  [
+   "The Naughty List",
+   "Sharpness VII, Looting III, Unbreaking III, Mending I, Checked Twice I",
+   "Critical hits deal 30% more damage",
+   "Christmas Crate"
+  ],
+  [
+   "Nutcracker",
+   "Quick Charge V, Piercing VII, Unbreaking III, Mending I, Crack I",
+   "25% of bolts ignore armour",
+   "Christmas Crate"
+  ],
+  [
+   "Red Nose",
+   "Power VII, Punch II, Flame I, Infinity I, Unbreaking III, Mending I, Light the Way I",
+   "Mobs you hit glow and are slowed",
+   "Christmas Crate"
+  ],
+  [
+   "Reel Deer",
+   "Luck of the Sea V, Lure III, Unbreaking III, Mending I, Lucky Catch I",
+   "Luck II while held",
+   "Christmas Crate"
+  ],
+  [
+   "Santa's Hat",
+   "Protection V, Unbreaking III, Mending I, Respiration III, Aqua Affinity I",
+   "Set bonus: Speed I (Requires all 4 Santa pieces.)",
+   "Christmas Crate"
+  ],
+  [
+   "Santa's Coat",
+   "Protection V, Unbreaking III, Mending I",
+   "Set bonus: Speed I (Requires all 4 Santa pieces.)",
+   "Christmas Crate"
+  ],
+  [
+   "Santa's Breeches",
+   "Protection V, Unbreaking III, Mending I, Swift Sneak III",
+   "Set bonus: Speed I (Requires all 4 Santa pieces.)",
+   "Christmas Crate"
+  ],
+  [
+   "Chimney Stompers",
+   "Protection V, Unbreaking III, Mending I, Feather Falling IV, Depth Strider III",
+   "Set bonus: Speed I (Requires all 4 Santa pieces.)",
+   "Christmas Crate"
+  ],
+  [
+   "Silent Night",
+   "Sharpness VII, Looting III, Unbreaking III, Mending I, Frostbite I",
+   "Hits can slow the target, Slowness I for 3 s.",
+   "Christmas Crate"
+  ],
+  [
+   "Snow Plow",
+   "Efficiency VI, Fortune IV, Unbreaking III, Mending I, Clear the Drive I",
+   "Digs 3x3",
+   "Christmas Crate"
+  ],
+  [
+   "Sugar Crash",
+   "Density VI, Breach IV, Wind Burst III, Unbreaking III, Mending I, Crash I",
+   "A hit throws nearby mobs back and gives them Slowness II for 3 s",
+   "Christmas Crate"
+  ],
+  [
+   "Yule Logger",
+   "Sharpness VII, Efficiency VI, Looting III, Unbreaking III, Mending I, Timber I",
+   "Sneak and chop to fell the whole tree",
+   "Christmas Crate"
+  ]
+ ],
+ "icons": [
+  "cookie_sheet",
+  "ho_ho_hoe",
+  "jingle_bell",
+  "lump_of_coal",
+  "naughty_list",
+  "nutcracker",
+  "red_nose",
+  "reel_deer",
+  "santas_hat",
+  "santas_coat",
+  "santas_breeches",
+  "chimney_stompers",
+  "silent_night",
+  "snow_plow",
+  "sugar_crash",
+  "yule_logger"
+ ]
+}

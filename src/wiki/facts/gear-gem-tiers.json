@@ -2,7 +2,7 @@
  "id": "gear-gem-tiers",
  "title": "Gem tiers",
  "source": "mc-server:plugins/ChromaticCrafting/gems.yml",
- "ref": "90c72ebf",
+ "ref": "75b083c5",
  "columns": [
   "Tier",
   "XP bonus",

@@ -3,15 +3,15 @@
   "half": "smp",
   "live": true,
   "icon": "enchanted_book",
-  "summary": "**Custom Enchants** are enchantments the SMP adds on top of the vanilla ones: 141 of them, for weapons, armour, tools, hoes, fishing rods and two gear sets.",
-  "infobox": [["Server", "SMP"], ["Type", "System"], ["Enchants", "141"], ["Command", "`/craft`"]],
+  "summary": "**Custom Enchants** are enchantments the SMP adds on top of the vanilla ones: 152 of them, for weapons, armour, tools, hoes, fishing rods and three gear sets.",
+  "infobox": [["Server", "SMP"], ["Type", "System"], ["Enchants", "152"], ["Command", "`/craft`"]],
   "sections": [
     {"h": "Obtaining", "blocks": [
       {"p": "Most custom enchants are bought at the **Upgrade** bench in `/craft`. Put in a piece of gear, pick an enchant and buy its next level with Prism Shards and money. The bench sells each enchant up to the max level in the tables below. Levels 3 and up also need a Chromabithia level, which you earn in [Heartwood](/wiki/smp/dungeons/)."},
       {"ul": [
         "{{icon:enchanted_book}} Random enchant books (Simple, Unique, Elite, Ultimate and Legendary) come from crates and the Battle Pass. Drag a book onto an item in your inventory to apply it.",
         "A book can fail. A failed book is used up, but the item is never lost.",
-        "{{icon:chromatic_chestplate}} Chromatic gear comes with its Prism enchants already on it. Halloween gear has its own, from the retired Halloween Crate. The Upgrade bench does not sell those."
+        "{{icon:chromatic_chestplate}} Chromatic gear comes with its Prism enchants already on it. Halloween gear has its own, from the retired Halloween Crate, and so does [Christmas gear](/wiki/gear/christmas/). The Upgrade bench does not sell those."
       ]}
     ]},
     {"h": "Mechanics", "blocks": [
@@ -36,9 +36,14 @@
     {"h": "Halloween gear", "blocks": [
       {"p": "These are on Halloween gear, which came from the Halloween Crate. The crate is retired. Pieces players already own keep their enchants."},
       {"facts": "enchants-halloween"}
+    ]},
+    {"h": "Christmas gear", "blocks": [
+      {"p": "These come built into [Christmas gear](/wiki/gear/christmas/) from the Christmas Crate."},
+      {"facts": "enchants-christmas"}
     ]}
   ],
   "history": [
+    {"date": "2026-12-15", "text": "Added the Christmas gear enchants, such as Timber on the Yule Logger and Crash on Sugar Crash."},
     {"date": "2026-11-23", "text": "Added three enchants: Executioner for swords and axes, and Prospector and Fortune's Favour for swords."},
     {"date": "2026-11-23", "text": "Custom enchants that trigger on a hit now work only against mobs."},
     {"date": "2026-11-23", "text": "37 custom enchants were removed, including True Strike and Grievous Wounds."},

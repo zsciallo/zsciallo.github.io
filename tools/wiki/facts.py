@@ -184,13 +184,13 @@ TOOLS = {"ALL_PICKAXE", "ALL_SPADE", "ALL_SHOVEL", "ALL_TOOLS"}
 GEAR_TITLES = {"weapons": "Weapon enchants", "ranged": "Bow, crossbow and trident enchants",
                "armour": "Armour enchants", "tools": "Tool enchants", "hoes": "Hoe enchants",
                "fishing": "Fishing rod enchants", "chromatic": "Chromatic gear enchants",
-               "halloween": "Halloween gear enchants"}
+               "halloween": "Halloween gear enchants", "christmas": "Christmas gear enchants"}
 ENCHANT_COLUMNS = ["Enchant", "Max level", "Applies to", "What it does"]
 
 
 def gear_of(e, applies):
     group = str(e.get("group", "")).upper()
-    if group in ("CHROMATIC", "HALLOWEEN"):  # built into that gear, never a book
+    if group in ("CHROMATIC", "HALLOWEEN", "CHRISTMAS"):  # built into that gear, never a book
         return group.lower()
     a = set(applies)
     if "FISHING_ROD" in a:
@@ -224,6 +224,8 @@ def build_enchants(ench, upgrades):
             top = max(int(lv) for lv in need(e, "levels", where, dict))
         except ValueError:
             raise ShapeError(f"{where}: levels has a key that is not a number or no levels") from None
+        if clean(need(e, "description", where, str)).startswith("Internal."):
+            continue  # a helper enchant the server marks as on no item
         rows = tables.setdefault(gear_of(e, applies), [])
         gear = next((a.lower() for a in applies if not a.startswith("ALL_")), "enchanted_book")
         rows.append(Row([clean(need(e, "display", where, str)), str(caps.get(eid, top)),
@@ -490,7 +492,7 @@ LOOT_SHAPES = {
     "entry": {"id": (is_id, True), "name": (is_text, False), "icon": (is_icon, True), "rarity": (is_text, True),
               "weight": (whole, True), "broadcast": (lambda v: type(v) is bool, False), "grants": (list_of(is_text), False),
               "pick": (list_of(is_map), False), "limit": (is_map, False), "display": (is_text, False),
-              "lore": (list_of(is_text), False)},
+              "lore": (list_of(is_text), False), "needs_slot": (lambda v: type(v) is bool, False)},  # read, no output change
     "limit": {"global": (whole, False)},
     "milestones": {"repeatable": (lambda v: type(v) is bool, False), "steps": (list_of(is_map), False)},
     "step": {"openings": (whole, True), "reward": (is_id, True)},
@@ -1273,6 +1275,10 @@ def tables(smp, kit, dun):
     yield from gear_tables(smp, dun, loot)
 
 
+def ia_path(ns):
+    return f"plugins/ItemsAdder/contents/{ns}/configs/{ns}.yml"
+
+
 def gear_tables(smp, dun, loot=None):
     ae, cc, ec = "plugins/AdvancedEnchantments", "plugins/ChromaticCrafting", "plugins/ExcellentCrates/objects"
     rec = f"{cc}/recipes"
@@ -1282,8 +1288,12 @@ def gear_tables(smp, dun, loot=None):
         """Everything the gear tables share, read once."""
         if not cache:
             sets = smp.folder(f"{ae}/armorSets")
-            ia = {ns: smp.yaml(f"plugins/ItemsAdder/contents/{ns}/configs/{ns}.yml")
-                  for ns in ("chromatic", "living_prism", "halloween", "shards", "clusters")}
+            ia = {}
+            for ns in ("chromatic", "living_prism", "halloween", "christmas", "shards", "clusters"):
+                try:
+                    ia[ns] = smp.yaml(ia_path(ns))
+                except FileNotFoundError:  # a namespace not on this ref yet; its gear table is skipped below
+                    pass
             ia_items = {f"{ns}:{iid}": it for ns, d in ia.items() for iid, it in need(d, "items", f"ItemsAdder {ns}.yml", dict).items()}
             # A flat item texture is the item's picture; a 3D model is drawn by render_models.py (listed in RENDERED);
             # anything else shows its vanilla material.
@@ -1303,7 +1313,7 @@ def gear_tables(smp, dun, loot=None):
             names = {k: clean(it.get("display_name", "")) for k, it in ia_items.items()}
             names.update({r["output"]["itemsadder"]: clean(r["output"]["name"]) for d in recipes.values()
                           for r in d["recipes"].values() if r["output"].get("itemsadder") and r["output"].get("name")})
-            cache.update(sets=sets, ia_icons=ia_icons, recipes=recipes, rewards=rewards, hw=hw, names=names,
+            cache.update(ia=ia, sets=sets, ia_icons=ia_icons, recipes=recipes, rewards=rewards, hw=hw, names=names,
                          ench=smp.yaml(f"{ae}/enchantments.yml"),
                          sources=gear_sources(recipes, crates, rewards, smp.yaml("plugins/ChromaticDungeons/loot.yml"), ae_by_ia, hw))
             cache["ae_names"] = {k: clean(v.get("display", k)) for k, v in cache["ench"].items() if isinstance(v, dict)}
@@ -1315,11 +1325,16 @@ def gear_tables(smp, dun, loot=None):
 
     jars = ("AdvancedEnchantments-", "ChromaticCrafting", "ItemsAdder_") + (() if loot else ("ExcellentCrates-7.",))
     piece_cols = ["Piece", "Enchants", "Bonus", "Obtained"]
-    for tid, title, prefix in (("gear-chromatic", "Chromatic gear", "Chromatic"),
-                               ("gear-living-prism", "Living Prism gear", "LivingPrism"),
-                               ("gear-halloween", "Halloween gear", "Halloween")):
-        yield (tid, title, smp, f"{ae}/armorSets", jars, lambda prefix=prefix: (piece_cols, build_ae_family(
-            ctx()["sets"], prefix, ctx()["ae_names"], ctx()["ia_icons"], ctx()["sources"]), 0))
+    def family(prefix, ns):
+        if ns not in ctx()["ia"]:
+            raise FileNotFoundError(ia_path(ns))
+        return piece_cols, build_ae_family(ctx()["sets"], prefix, ctx()["ae_names"], ctx()["ia_icons"], ctx()["sources"]), 0
+
+    for tid, title, prefix, ns in (("gear-chromatic", "Chromatic gear", "Chromatic", "chromatic"),
+                                   ("gear-living-prism", "Living Prism gear", "LivingPrism", "living_prism"),
+                                   ("gear-halloween", "Halloween gear", "Halloween", "halloween"),
+                                   ("gear-christmas", "Christmas gear", "Christmas", "christmas")):
+        yield (tid, title, smp, f"{ae}/armorSets", jars, lambda prefix=prefix, ns=ns: family(prefix, ns))
     hwsrc = "tools/hw_gear.py"
     yield ("gear-heartwood-sets", "Heartwood zone sets", dun, hwsrc, (), lambda: (
            ["Set", "Area", "Tier", "Set bonus"], build_hw_sets(hw_ctx()["hw"], ctx()["sources"]), 0))

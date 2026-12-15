@@ -2,7 +2,7 @@
  "id": "battlepass-free",
  "title": "Battle Pass: free track",
  "source": "mc-server:plugins/BattlePass/passes/free.yml",
- "ref": "90c72ebf",
+ "ref": "75b083c5",
  "columns": [
   "Tier",
   "Reward"

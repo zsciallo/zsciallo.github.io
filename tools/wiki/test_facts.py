@@ -22,6 +22,8 @@ SAMPLE_ENCHANTS = {
             "applies": ["BOW"], "levels": {"1": {}}},
     "orb": {"display": "Orb", "description": "Speed while held.", "type": "HELD", "group": "CHROMATIC",
             "applies": ["EMERALD"], "levels": {"1": {}}},
+    "tag": {"display": "Tag", "description": "Internal. Not on any item.", "type": "SHOOT", "group": "CHRISTMAS",
+            "applies": ["BOW"], "levels": {"1": {"effects": []}}},
 }
 UPGRADES = {"upgrades": {"twice": {"enchant": "twice", "max-level": 1}}}
 gears, removed, left_out = facts.build_enchants(SAMPLE_ENCHANTS, UPGRADES)
