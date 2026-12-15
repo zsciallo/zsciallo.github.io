@@ -2017,20 +2017,20 @@ export const SEO = {
 export const LLMS = {
   file: 'llms.txt',
   // Run 20261114-pvp-copy: the ranked kits and placement lines state the game's current facts.
-  must: ['play.chromabit.us', '19132', '26.3', 'Java', 'Bedrock', 'Sword, Mace and Axe.', 'Play 2 placement matches on a kit to get a rank.'],
+  must: ['play.chromabit.us', '19132', '26.4', 'Java', 'Bedrock', 'Sword, Mace and Axe.', 'Play 2 placement matches on a kit to get a rank.'],
   mustCi: ['ranked'],
   // Run 20261114-pvp-copy: also the stale ranked facts (placement was 10, ladders were Sword and Mace only).
   forbidCi: ['store credit', 'ten rounds', 'each round', '10 placement matches', 'sword and mace'],
   /**
    * Numbers allowed in llms.txt (facts already on the site): 2 placement
    * matches (run 20261114-pvp-copy: was 10), level 2, 3 divisions / best of three, 7 tiers, port 19132, Java
-   * 26.3, tournament Prism Coins 1000/500/250, Heartwood 9 zones / 4 difficulties /
+   * 26.4 (run 20261214-christmas W1, owner 2026-12-15: was 26.3), tournament Prism Coins 1000/500/250, Heartwood 9 zones / 4 difficulties /
    * 3 phases; 80,000 only while the built FAQ states it. Digits are read after
    * URLs are removed; commas inside a number are dropped (1,000 = 1000).
    * Number words count too (two..ninety, hundred, thousand, million); "one" is
    * not read as a number.
    */
-  numbers: ['2', '3', '7', '19132', '26.3', '1000', '500', '250', '9', '4'],
+  numbers: ['2', '3', '7', '19132', '26.4', '1000', '500', '250', '9', '4'],
   conditional: { 80000: { route: '/faq/', text: '80,000' } },
 };
 

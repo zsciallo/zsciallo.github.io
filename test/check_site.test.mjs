@@ -294,7 +294,7 @@ const LLMS_TXT = `# Chromabit Network
 
 > A Minecraft network for Java and Bedrock: ChromaPVP, ranked kit PVP on one ladder, and an economy SMP with a player-run market.
 
-Join at play.chromabit.us. Bedrock uses the same address with port 19132. Java works on any version up to 26.3.
+Join at play.chromabit.us. Bedrock uses the same address with port 19132. Java works on any version up to 26.4.
 
 ## ChromaPVP
 
@@ -2015,7 +2015,7 @@ ${r.out}`);
   expectFail('U8 llms: title line without Chromabit', ll('# Chromabit Network', '# A Minecraft network'), 'seo-llms', 'first line is "# A Minecraft network"');
   expectFail('U8 llms: title not a "# " line', ll('# Chromabit Network\n', 'Chromabit Network\n'), 'seo-llms', 'first line is "Chromabit Network"');
   expectFail('U8 llms: no Bedrock port', ll('with port 19132', 'with its own port'), 'seo-llms', 'does not contain "19132"');
-  expectFail('U8 llms: no Java version', ll('up to 26.3', 'up to the latest'), 'seo-llms', 'does not contain "26.3"');
+  expectFail('U8 llms: no Java version', ll('up to 26.4', 'up to the latest'), 'seo-llms', 'does not contain "26.4"');
   expectFail('U8 llms: no "ranked"', edit(edit(ll('ranked kit PVP on one ladder', 'kit PVP on one ladder'), 'llms.txt', 'ranked leaderboards', 'leaderboards'), 'llms.txt', 'ranked from level 2', 'open from level 2'), 'seo-llms', 'does not contain "ranked"');
   expectFail('U8 llms: "store credit" (any case)', ll('ranks and crate keys', 'ranks, crate keys and Store Credit'), 'seo-llms', 'contains "store credit"');
   expectFail('U8 llms: "Ten rounds"', ll('survival with a player-run market', 'survival with a player-run market. Arena: ten rounds'), 'seo-llms', 'contains "ten rounds"');

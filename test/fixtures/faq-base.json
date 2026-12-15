@@ -15,7 +15,7 @@
         },
         {
           "q": "Which Minecraft version do I need?",
-          "a": "Any Java version up to 26.3 connects, and older releases work too, so you do not have to update or downgrade to play. Bedrock players always connect on their current version."
+          "a": "Any Java version up to 26.4 connects, and older releases work too, so you do not have to update or downgrade to play. Bedrock players always connect on their current version."
         },
         {
           "q": "Is there voice chat?",
@@ -41,7 +41,7 @@
         },
         {
           "q": "What happens when I die?",
-          "a": "You lose **0.5%** of your balance (0.1%, capped at $100,000, in the dungeon) and drop your inventory, except Chromatic and Halloween gear, which always stays with you. Logging out during a fight costs 5% instead. Keep inventory is on at spawn, in the dungeon and in the KOTH arena."
+          "a": "You lose **0.5%** of your balance (0.1%, capped at $100,000, in the dungeon) and drop your inventory, except Chromatic, Halloween and Christmas gear, which always stays with you. Logging out during a fight costs 5% instead. Keep inventory is on at spawn, in the dungeon and in the KOTH arena."
         },
         {
           "q": "Is PvP on?",
@@ -111,7 +111,7 @@
         },
         {
           "q": "How do crates work?",
-          "a": "Crates sit at spawn and open with a matching key: Chroma, Shard, Spawner and the seasonal Halloween crate from the store, plus Reward and Vote crates earned in game. Each crate also has guaranteed milestone rewards after a set number of opens. Every reward in the store crates is listed on that crate's key in the [store](/store/), by rarity."
+          "a": "Crates sit at spawn and open with a matching key: Chroma, Shard, Spawner and the seasonal Christmas crate from the store, plus Reward and Vote crates earned in game. Each crate also has guaranteed milestone rewards after a set number of opens. Every reward in the store crates is listed on that crate's key in the [store](/store/), by rarity."
         },
         {
           "q": "How do I vote?",
